@@ -1,653 +1,826 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nicole Viviant - Analista de Datos</title>
+    <title>Nicole Viviant | Data Engineer &amp; Data Analyst</title>
+    <meta name="description" content="Portafolio de Nicole Viviant — Data Engineer &amp; Data Analyst especializada en SQL Server (T-SQL), Python, automatización ETL/Jobs, Looker Studio y Power BI. Inglés C1.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
-    <!-- Header/Navegación -->
+    <!-- Ambient Background Effects -->
+    <div class="bg-mesh" aria-hidden="true">
+        <div class="mesh-orb orb-1"></div>
+        <div class="mesh-orb orb-2"></div>
+        <div class="mesh-orb orb-3"></div>
+    </div>
+
+    <!-- Header / Navigation -->
     <header class="header">
-        <nav class="nav">
-            <div class="nav-brand">
-                <h2>Nicole Viviant</h2>
-            </div>
-            <ul class="nav-links">
-                <li><a href="#inicio" class="nav-link active">Inicio</a></li>
-                <li><a href="#sobre-mi" class="nav-link">Sobre Mí</a></li>
-                <li><a href="#habilidades" class="nav-link">Habilidades</a></li>
-                <li><a href="#certificados" class="nav-link">Certificados</a></li>
-                <li><a href="#proyectos" class="nav-link">Proyectos</a></li>
-                <li><a href="#contacto" class="nav-link">Contacto</a></li>
+        <nav class="nav" aria-label="Navegación principal">
+            <a href="#inicio" class="nav-brand">
+                <span class="brand-badge">NV</span>
+                <span class="brand-name">Nicole Viviant</span>
+            </a>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#inicio" class="nav-link active" data-i18n="nav.home">Inicio</a></li>
+                <li><a href="#sobre-mi" class="nav-link" data-i18n="nav.about">Experiencia</a></li>
+                <li><a href="#habilidades" class="nav-link" data-i18n="nav.skills">Habilidades</a></li>
+                <li><a href="#educacion" class="nav-link" data-i18n="nav.education">Formación</a></li>
+                <li><a href="#proyectos" class="nav-link" data-i18n="nav.projects">Proyectos</a></li>
+                <li><a href="#contacto" class="nav-link" data-i18n="nav.contact">Contacto</a></li>
             </ul>
-            <button class="theme-toggle" id="theme-toggle">
-                <i class="fas fa-moon"></i>
-            </button>
-            <button class="mobile-menu-btn" id="mobile-menu-btn">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+
+            <div class="nav-actions">
+                <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language">
+                    <i class="fas fa-globe"></i>
+                    <span id="lang-label">EN</span>
+                </button>
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar tema">
+                    <i class="fas fa-sun"></i>
+                </button>
+                <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
         </nav>
     </header>
 
-    <!-- Sección Inicio/Hero -->
-    <section id="inicio" class="hero">
-        <div class="hero-content">
-            <div class="hero-text">
-                <h1 class="hero-title">
-                    <span class="greeting">Hola, soy</span>
-                    <span class="name">Nicole Viviánt</span>
-                    <span class="role">Analista de Datos | Python | Power BI | SQL | Excel</span>
-                </h1>
-                <p class="hero-description">
-                    Trabajo con Python (Pandas, NumPy, Matplotlib, Seaborn, GeoPandas, Scikit-learn), SQL y Power BI, aplicando
-                    procesos de extracción, limpieza, análisis y visualización de datos. <br>
-                    Durante 8 años en atención al cliente desarrollé capacidades de comunicación, empatía y resolución de
-                    problemas, que hoy aplico al análisis de datos. <br>
-                    Me motiva la tecnología, el aprendizaje constante y los desafíos que representan los datos.
-                </p>
-                <div class="hero-buttons">
-                    <a href="#proyectos" class="btn btn-primary">
-                        <span>Ver Proyectos</span>
-                        <i class="fas fa-arrow-right"></i>
-                    </a>
-                    <a href="#contacto" class="btn btn-secondary">
-                        <span>Contáctame</span>
-                        <i class="fas fa-envelope"></i>
-                    </a>
+    <main>
+        <!-- Hero Section -->
+        <section id="inicio" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <div class="hero-badge">
+                            <span class="status-dot"></span>
+                            <span data-i18n="hero.badge">Inglés C1 Avanzado • Disponible Remoto / Híbrido</span>
+                        </div>
+
+                        <h1 class="hero-title">
+                            <span class="greeting" data-i18n="hero.greeting">Hola, soy</span>
+                            <span class="name">Nicole Viviant</span>
+                            <span class="role" data-i18n="hero.role">Data Engineer &amp; Data Analyst</span>
+                        </h1>
+
+                        <p class="hero-stack">
+                            <span>SQL Server (T-SQL)</span>
+                            <span class="sep">/</span>
+                            <span>Python</span>
+                            <span class="sep">/</span>
+                            <span>ETL &amp; Agent Jobs</span>
+                            <span class="sep">/</span>
+                            <span>Looker Studio &amp; Power BI</span>
+                        </p>
+
+                        <p class="hero-description" data-i18n="hero.description">
+                            Diseño arquitecturas de datos, optimizo procedimientos almacenados en SQL Server (T-SQL), automatizo procesos ETL/jobs y desarrollo soluciones de Business Intelligence en entornos productivos. Combino rigor técnico —reduciendo tiempos de ejecución entre un 45% y un 80%— con +7 años de trayectoria en trato con clientes y stakeholders.
+                        </p>
+
+                        <div class="hero-buttons">
+                            <a href="#proyectos" class="btn btn-primary">
+                                <span data-i18n="hero.ctaProjects">Ver Proyectos</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <a href="cv.html?lang=es" id="hero-cv-btn" class="btn btn-glass">
+                                <i class="fas fa-file-alt"></i>
+                                <span data-i18n="hero.ctaCV">Ver / Descargar CV</span>
+                            </a>
+                            <a href="#contacto" class="btn btn-secondary">
+                                <i class="fas fa-envelope"></i>
+                                <span data-i18n="hero.ctaContact">Contáctame</span>
+                            </a>
+                        </div>
+
+                        <div class="social-links">
+                            <a href="https://github.com/nikuvi" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/nicoleviviant/" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="mailto:nicoleviviant@gmail.com" class="social-link" aria-label="Email">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="hero-visual">
+                        <div class="profile-frame glass-card">
+                            <img src="IMG/uyfuhyg.png" alt="Nicole Viviant - Data Engineer &amp; Data Analyst" class="profile-img">
+                            <div class="floating-chip chip-1" data-speed="1.8">
+                                <i class="fas fa-database"></i>
+                                <span>T-SQL Tuning</span>
+                            </div>
+                            <div class="floating-chip chip-2" data-speed="2.2">
+                                <i class="fab fa-python"></i>
+                                <span>Python &amp; ML</span>
+                            </div>
+                            <div class="floating-chip chip-3" data-speed="1.5">
+                                <i class="fas fa-cogs"></i>
+                                <span>ETL &amp; Jobs</span>
+                            </div>
+                            <div class="floating-chip chip-4" data-speed="2.0">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Looker &amp; Power BI</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="social-links">
-                    <a href="https://github.com/nikuvi" class="social-link" target="_blank">
-                        <i class="fab fa-github"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/in/nicoleviviant/" class="social-link" target="_blank">
-                        <i class="fab fa-linkedin"></i>
-                    </a>
-                    <a href="mailto:nicoleviviant@gmail.com" class="social-link">
-                        <i class="fas fa-envelope"></i>
-                    </a>
-                </div>
-            </div>
-            <div class="hero-image">
-                <div class="image-container">
-                    <img src="IMG/uyfuhyg.png" alt="Nicole Viviant - Analista de datos profesional" class="profile-img">
-                    <div class="floating-elements">
-                        <div class="floating-element" data-speed="2">📊</div>
-                        <div class="floating-element" data-speed="3">🐍</div>
-                        <div class="floating-element" data-speed="1.5">📈</div>
-                        <div class="floating-element" data-speed="2.5">💡</div>
+
+                <!-- Bento Impact Metrics -->
+                <div class="impact-bento">
+                    <div class="impact-card glass-card">
+                        <div class="impact-icon"><i class="fas fa-bolt"></i></div>
+                        <div class="impact-body">
+                            <span class="impact-value">-80.2%</span>
+                            <span class="impact-label" data-i18n="metrics.m1Label">Tuning en Job Nocturno</span>
+                            <p class="impact-desc" data-i18n="metrics.m1Desc">De 153 s a 30 s; cuello de botella de ~123 s a &lt;10 ms con CROSS APPLY + Index Seek.</p>
+                        </div>
+                    </div>
+                    <div class="impact-card glass-card">
+                        <div class="impact-icon"><i class="fas fa-tachometer-alt"></i></div>
+                        <div class="impact-body">
+                            <span class="impact-value">-52.0%</span>
+                            <span class="impact-label" data-i18n="metrics.m2Label">SPs Operativos Diarios</span>
+                            <p class="impact-desc" data-i18n="metrics.m2Desc">45.3% promedio y hasta 57.3% de mejora, logrando respuestas interactivas por debajo de 1 s.</p>
+                        </div>
+                    </div>
+                    <div class="impact-card glass-card">
+                        <div class="impact-icon"><i class="fas fa-shield-alt"></i></div>
+                        <div class="impact-body">
+                            <span class="impact-value">0 diff</span>
+                            <span class="impact-label" data-i18n="metrics.m3Label">QA &amp; Control Transaccional</span>
+                            <p class="impact-desc" data-i18n="metrics.m3Desc">Validación bidireccional con EXCEPT, concurrencia con sp_getapplock y scripts de rollback.</p>
+                        </div>
+                    </div>
+                    <div class="impact-card glass-card">
+                        <div class="impact-icon"><i class="fas fa-comments"></i></div>
+                        <div class="impact-body">
+                            <span class="impact-value">C1 / +7</span>
+                            <span class="impact-label" data-i18n="metrics.m4Label">Inglés Fluido &amp; Clientes</span>
+                            <p class="impact-desc" data-i18n="metrics.m4Desc">+7 años de experiencia con clientes y relevamiento directo con stakeholders.</p>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="scroll-indicator">
-            <div class="scroll-arrow"></div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Sección Sobre Mí -->
-    <section id="sobre-mi" class="about">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Sobre Mí</h2>
-                <p class="section-subtitle">Mi experiencia y trayectoria profesional</p>
-            </div>
-            <div class="about-content">
-                <div class="about-text">
-                    <h3>Mi Trayectoria</h3>
-                    <p>
-                        Como analista de datos con sólidos conocimientos en Python, me especializo en extraer insights valiosos 
-                        de datasets complejos y crear visualizaciones impactantes que facilitan la toma de decisiones estratégicas.
-                    </p>
-                    <p>
-                        Mi enfoque combina análisis estadístico riguroso con storytelling efectivo, utilizando librerías como 
-                        Pandas, Matplotlib, NumPy, GeoPandas y Scikit-learn, tambien herramientas como Power BI y Looker Studio para transformar datos en narrativas y visualizaciones convincentes que impulsan el crecimiento empresarial.
-                    </p>
-                    <div class="timeline">
-                        <div class="timeline-item">
-                            <div class="timeline-marker"></div>
-                            <div class="timeline-content">
-                                <div class="timeline-header">
-                                    <h4>Data Analyst</h4>
-                                    <span class="timeline-date">Sep. 2025 - Actualidad</span>
+        <!-- About & Experience Section -->
+        <section id="sobre-mi" class="about">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow" data-i18n="about.eyebrow">Trayectoria Profesional</span>
+                    <h2 class="section-title" data-i18n="about.title">Experiencia &amp; Perfil</h2>
+                    <p class="section-subtitle" data-i18n="about.subtitle">Ingeniería de datos en producción, optimización SQL Server y comunicación efectiva con áreas de negocio</p>
+                </div>
+
+                <div class="about-bento">
+                    <!-- Left: Summary + Value Pillars -->
+                    <div class="about-summary-col">
+                        <div class="glass-card summary-card">
+                            <h3 data-i18n="about.profileTitle">Enfoque Técnico y de Negocio</h3>
+                            <p data-i18n="about.p1">
+                                Como Data Engineer &amp; Data Analyst, me especializo en el diseño de arquitecturas de datos, refactorización set-based en SQL Server (T-SQL), automatización de pipelines nocturnos con SQL Server Agent Jobs y construcción de tableros ejecutivos en Looker Studio y Power BI.
+                            </p>
+                            <p data-i18n="about.p2">
+                                Mi diferencial nace de combinar ingeniería SQL de alto rendimiento —con foco en integridad transaccional, portabilidad multi-ambiente y QA riguroso— con más de 7 años en atención al cliente y gestión operativa, lo que me permite traducir necesidades reales de usuarios en soluciones de datos confiables.
+                            </p>
+                        </div>
+
+                        <div class="pillars-grid">
+                            <div class="pillar-card glass-card">
+                                <i class="fas fa-code-branch"></i>
+                                <h4 data-i18n="about.pillar1Title">Refactorización Set-Based</h4>
+                                <p data-i18n="about.pillar1Desc">Reemplazo de patrones costosos por CROSS APPLY, CTEs, tablas temporales indexadas y reducción de lecturas remotas a Linked Server.</p>
+                            </div>
+                            <div class="pillar-card glass-card">
+                                <i class="fas fa-lock"></i>
+                                <h4 data-i18n="about.pillar2Title">Confiabilidad en Producción</h4>
+                                <p data-i18n="about.pillar2Desc">Transacciones cortas TRY...CATCH, bloqueos controlados (sp_getapplock, UPDLOCK, HOLDLOCK) y validación bidireccional con EXCEPT.</p>
+                            </div>
+                            <div class="pillar-card glass-card">
+                                <i class="fas fa-chart-pie"></i>
+                                <h4 data-i18n="about.pillar3Title">BI &amp; Capa Analítica</h4>
+                                <p data-i18n="about.pillar3Desc">Vistas y tablas analíticas diarias para Logística y RRHH en Looker Studio, Power BI (DAX) y aplicaciones internas.</p>
+                            </div>
+                            <div class="pillar-card glass-card">
+                                <i class="fas fa-users"></i>
+                                <h4 data-i18n="about.pillar4Title">Stakeholders &amp; Soporte</h4>
+                                <p data-i18n="about.pillar4Desc">Relevamiento por Google Meet, documentación formal, estimación ágil en dailys y soporte funcional en Español e Inglés C1.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Experience Timeline -->
+                    <div class="timeline-col">
+                        <div class="timeline">
+                            <article class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content glass-card">
+                                    <div class="timeline-header">
+                                        <div>
+                                            <h4 data-i18n="exp.pennaRole">Data Engineer / Data Analyst</h4>
+                                            <p class="timeline-company">Grupo Penna</p>
+                                        </div>
+                                        <span class="timeline-date" data-i18n="exp.pennaDate">Sep 2025 – Dic 2026 (1 año y 4 meses)</span>
+                                    </div>
+                                    <ul class="timeline-description">
+                                        <li data-i18n="exp.pennaB1"><strong>Optimización SQL y Refactorización:</strong> Optimicé stored procedures críticos del módulo operativo de Eventos de Choferes, logrando 45.3% de mejora promedio y 52.0% en operaciones interactivas diarias (&lt; 1 s, hasta 57.3%) mediante acotamiento incremental, consolidación de updates y reducción de lecturas a Linked Server (de 3 a 1).</li>
+                                        <li data-i18n="exp.pennaB2"><strong>Tuning de Jobs Nocturnos:</strong> Refactoricé un SP crítico en un job nocturno de sincronización de flota, reduciendo 80.2% el tiempo total (153 s a 30 s) y bajando el cuello de botella de ~123 s a &lt; 10 ms al reemplazar ROW_NUMBER() por CROSS APPLY con TOP (1) sobre índice clustered (Index Seek) y tablas temporales indexadas.</li>
+                                        <li data-i18n="exp.pennaB3"><strong>Automatización ETL &amp; Agent Jobs:</strong> Diseñé, desarrollé y mantuve SQL Server Agent Jobs, stored procedures y tablas indexadas para actualizar diariamente métricas de RRHH y Logística (choferes, unidades, talleres y proveedores) con detección temprana de anomalías de costos.</li>
+                                        <li data-i18n="exp.pennaB4"><strong>Arquitectura BI &amp; Seguridad Transaccional:</strong> Modelé vistas analíticas para Looker Studio y la app web interna. Estandaricé transacciones cortas (TRY...CATCH, BEGIN TRAN / COMMIT / ROLLBACK), sp_getapplock, COLLATE DATABASE_DEFAULT, conversión UTC a UTC-3 sin alterar histórico, QA bidireccional con EXCEPT (0 diferencias) y scripts de rollback.</li>
+                                        <li data-i18n="exp.pennaB5"><strong>Relevamiento y Metodología Ágil:</strong> Relevé requerimientos con referentes de Logística y RRHH en Google Meet, formalicé definiciones por email, estimé plazos junto al liderazgo técnico y realicé seguimiento diario en dailys.</li>
+                                    </ul>
                                 </div>
-                                <p class="timeline-company">Grupo Penna</p>
-                                <ul class="timeline-description">
-                                    <li>Lideré la digitalización del control de flotas diseñando dashboards en Looker Studio que monitorean costos de mantenimiento, consumo de combustible y desgaste de neumáticos, gestionando datos de unidades de vehículos.</li>
-                                    <li>Desarrollo de queries complejas en SQL Server para cruzar datos de órdenes de trabajo, repuestos y proveedores, optimizando la detección de anomalías en los costos operativos.</li>
-                                    <li>Reducción de los tiempos de carga de los reportes mediante la refactorización de queries ineficientes y el uso estratégico de fuentes de datos.</li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-marker"></div>
-                            <div class="timeline-content">
-                                <div class="timeline-header">
-                                    <h4>Atención al Cliente</h4>
-                                    <span class="timeline-date">Dic. 2016 - May. 2024</span>
+                            </article>
+
+                            <article class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content glass-card">
+                                    <div class="timeline-header">
+                                        <div>
+                                            <h4 data-i18n="exp.opsRole">Operaciones, Sistemas POS y Atención al Cliente</h4>
+                                            <p class="timeline-company" data-i18n="exp.opsCompany">Comercios Gastronómicos y Recreativos</p>
+                                        </div>
+                                        <span class="timeline-date" data-i18n="exp.opsDate">Dic 2016 – May 2024 (+7 años)</span>
+                                    </div>
+                                    <p class="timeline-subcompanies">Almacén Yoike | Día Sano | Off Road Park | Restaurante Baquet | Cervecería Ants Beer | Food Truck</p>
+                                    <ul class="timeline-description">
+                                        <li data-i18n="exp.opsB1">Gestión operativa integral en entornos de alta demanda: atención personalizada al público, resolución ágil de consultas y reclamos.</li>
+                                        <li data-i18n="exp.opsB2">Operación diaria de sistemas POS y bases de datos comerciales, apertura, cobros, cierres y arqueos de caja sin desvíos.</li>
+                                        <li data-i18n="exp.opsB3">Control de stock, trazabilidad de caducidades, reposición y coordinación cotidiana con proveedores y preventistas.</li>
+                                    </ul>
                                 </div>
-                                <p class="timeline-company">Almacén Yoike | Dia Sano | Off Road Park | Restaurante Baquet | Cervecería Ants Beer | Food Truck</p>
-                                <ul class="timeline-description">
-                                    <li>Atención al público, manejo de caja.</li>
-                                    <li>Control de stock, fechas de caducidad y tareas de reposición.</li>
-                                    <li>Atención a proveedores/preventistas.</li>
-                                    <li>Manejo de sistemas y bases de datos.</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="about-stats">
-                    <div class="stat-card">
-                        <div class="stat-icon">
-                            <i class="fas fa-project-diagram"></i>
-                        </div>
-                        <div class="stat-content">
-                            <span class="stat-number" data-count="6">0</span>
-                            <span class="stat-label">Proyectos Completados</span>
-                            <p class="stat-description">Análisis y visualizaciones entregadas</p>
-                        </div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon">
-                            <i class="fas fa-calendar-alt"></i>
-                        </div>
-                        <div class="stat-content">
-                            <span class="stat-number" data-count="2">0</span>
-                            <span class="stat-label">Años de Experiencia</span>
-                            <p class="stat-description">En análisis de datos y Python</p>
+                            </article>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Sección Habilidades -->
-    <section id="habilidades" class="skills">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Mis Habilidades Técnicas</h2>
-                <p class="section-subtitle">Tecnologías y herramientas que domino para el análisis de datos</p>
-            </div>
-            <div class="skills-content">
-                <div class="skill-category">
-                    <h3>Herramientas & Programación</h3>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name"><i class="fab fa-python"></i> Python</span>
-                                <span class="skill-percentage">70%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="70%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name"><i class="fas fa-database"></i> SQL</span>
-                                <span class="skill-percentage">80%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="80%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name"><i class="fas fa-file-excel"></i> Excel</span>
-                                <span class="skill-percentage">60%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="60%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name"><i class="fas fa-chart-bar"></i> Power BI & Tableau</span>
-                                <span class="skill-percentage">90%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="90%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name"><i class="fas fa-chart-area"></i> Looker Studio</span>
-                                <span class="skill-percentage">85%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="85%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name"><i class="fab fa-google"></i> Google Cloud</span>
-                                <span class="skill-percentage">45%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="45%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name"><i class="fab fa-html5"></i> HTML</span>
-                                <span class="skill-percentage">40%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="40%"></div>
-                            </div>
-                        </div>
-                    </div>
+        <!-- Skills Section (Categorized Bento Tags) -->
+        <section id="habilidades" class="skills">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow" data-i18n="skills.eyebrow">Stack Tecnológico</span>
+                    <h2 class="section-title" data-i18n="skills.title">Habilidades Técnicas</h2>
+                    <p class="section-subtitle" data-i18n="skills.subtitle">Herramientas, lenguajes y prácticas aplicadas en entornos productivos y proyectos de datos</p>
                 </div>
-                <div class="skill-category">
-                    <h3>Librerías & Tecnologías</h3>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name"><i class="fas fa-table"></i> Pandas & NumPy</span>
-                                <span class="skill-percentage">75%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="75%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name"><i class="fas fa-chart-line"></i> Matplotlib & Seaborn</span>
-                                <span class="skill-percentage">70%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="70%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name"><i class="fas fa-map-marked-alt"></i> GeoPandas</span>
-                                <span class="skill-percentage">50%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="50%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name"><i class="fas fa-brain"></i> Scikit-learn</span>
-                                <span class="skill-percentage">40%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="40%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name"><i class="fas fa-sticky-note"></i> Notion</span>
-                                <span class="skill-percentage">70%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="70%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name"><i class="fas fa-code"></i> Apps Script</span>
-                                <span class="skill-percentage">55%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="55%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info">
-                                <span class="skill-name"><i class="fab fa-git-alt"></i> Git</span>
-                                <span class="skill-percentage">60%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="60%"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        <!-- Sección Certificados -->
-        <section id="certificados" class="certificates">
-            <div class="certificates-section">
-                <h3>Certificados</h3>
-                <p class="certificates-subtitle">Mis certificaciones y diplomas</p>
-                <div class="certificates-grid">
-                    <div class="certificate-card">
-                        <div class="certificate-image">
-                            <img src="IMG\Certificates\Certificado Ingles C2.png" alt="Certificación de Inglés">
-                            <div class="certificate-overlay">
-                                <i class="fas fa-search-plus"></i>
-                            </div>
-                        </div>
-                        <div class="certificate-info">
-                            <h4>Certificación de Inglés</h4>
-                            <p>EF SET</p>
-                        </div>
-                    </div>
-                    <div class="certificate-card">
-                        <div class="certificate-image">
-                            <img src="IMG\Certificates\Diploma BI.jpg" alt="Certificado de BI Analyst">
-                            <div class="certificate-overlay">
-                                <i class="fas fa-search-plus"></i>
-                            </div>
-                        </div>
-                        <div class="certificate-info">
-                            <h4>Business Intelligence / BI Analyst</h4>
-                            <p>Talento Tech</p>
-                        </div>
-                    </div>
-                    <div class="certificate-card">
-                        <div class="certificate-image">
-                            <img src="IMG\Certificates\Diploma CaC.jpg" alt="Certificado de Python">
-                            <div class="certificate-overlay">
-                                <i class="fas fa-search-plus"></i>
-                            </div>
-                        </div>
-                        <div class="certificate-info">
-                            <h4>Python</h4>
-                            <p>Codo a Codo</p>
-                        </div>
-                    </div>
-                    <div class="certificate-card">
-                        <div class="certificate-image">
-                            <img src="IMG\Certificates\Diploma Henry.png" alt="Certificado de Data Analytics">
-                            <div class="certificate-overlay">
-                                <i class="fas fa-search-plus"></i>
-                            </div>
-                        </div>
-                        <div class="certificate-info">
-                            <h4>Data Analytics </h4>
-                            <p>Henry Bootcamp</p>
-                        </div>
-                    </div>
-                    <div class="certificate-card">
-                        <div class="certificate-image">
-                            <img src="IMG\Certificates\Diploma HTML y Hab Blandas.png" alt="Certificado de Habilidades Blandas y HTML">
-                            <div class="certificate-overlay">
-                                <i class="fas fa-search-plus"></i>
-                            </div>
-                        </div>
-                        <div class="certificate-info">
-                            <h4>Habilidades Blandas y HTML</h4>
-                            <p>BA Multiplica</p>
-                        </div>
-                    </div>
-                    <div class="certificate-card">
-                        <div class="certificate-image">
-                            <img src="IMG\Certificates\Diploma EDDIS.jpg" alt="Certificado Tecnico de Celulares">
-                            <div class="certificate-overlay">
-                                <i class="fas fa-search-plus"></i>
-                            </div>
-                        </div>
-                        <div class="certificate-info">
-                            <h4>Programador y Reparador de Celulares</h4>
-                            <p>Eddis Educativa</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Sección Proyectos -->
-    <section id="proyectos" class="projects">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Mis Proyectos</h2>
-                <p class="section-subtitle">Una selección de mis trabajos más representativos en análisis de datos y programación</p>
-            </div>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="IMG/NBA/Screenshot 2025-05-21 181910.png" alt="Análisis de Rendimiento">
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="https://drive.google.com/file/d/1Q1G8rHhd7GD-3TMGIMnVipnSqFbfm5iq/view?usp=sharing" class="project-link" title="Ver proyecto">
-                                    <i class="fas fa-eye"></i>
-                                </a>
-                                <a href="https://github.com/nikuvi/Gametime-Stats---NBA-Data-Analytics-Consultancy" class="project-link" title="Ver código">
-                                    <i class="fab fa-github"></i>
-                                </a>
+                <div class="skills-bento">
+                    <div class="skill-bento-card glass-card">
+                        <div class="skill-card-header">
+                            <div class="skill-card-icon"><i class="fas fa-database"></i></div>
+                            <div>
+                                <h3 data-i18n="skills.cat1Title">Bases de Datos &amp; Data Engineering</h3>
+                                <span class="skill-card-sub" data-i18n="skills.cat1Sub">Tuning, ETL/ELT y Control Transaccional</span>
                             </div>
                         </div>
+                        <div class="skill-tags">
+                            <span class="skill-pill highlight">SQL Server (T-SQL)</span>
+                            <span class="skill-pill highlight">Stored Procedures</span>
+                            <span class="skill-pill highlight">SQL Server Agent Jobs</span>
+                            <span class="skill-pill">SSMS</span>
+                            <span class="skill-pill">Vistas &amp; Indexación</span>
+                            <span class="skill-pill">MERGE &amp; CROSS APPLY</span>
+                            <span class="skill-pill">CTEs &amp; Window Functions</span>
+                            <span class="skill-pill">sp_getapplock</span>
+                            <span class="skill-pill">UPDLOCK / HOLDLOCK</span>
+                            <span class="skill-pill">TRY...CATCH &amp; Transacciones</span>
+                            <span class="skill-pill">Linked Servers</span>
+                            <span class="skill-pill">Data Quality (EXCEPT)</span>
+                            <span class="skill-pill">PostgreSQL</span>
+                            <span class="skill-pill">Modelado de Datos</span>
+                            <span class="skill-pill">ETL / ELT</span>
+                        </div>
                     </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Análisis de Rendimiento de Los Lakers</h3>
-                        <p class="project-description">Análisis de datos, modelado, BI y SQL aplicados a proyectos reales.
-                                                    Formamos parte de una consultora especializada en el análisis de datos de la National Basketball Association (NBA).
-                                                    Nuestra misión fue apoyar la toma de decisiones para optimizar el rendimiento del plantel de Los Angeles Lakers y
-                                                    ayudarlos a alcanzar sus objetivos de temporada, tanto a corto como a largo plazo.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Python</span>
-                            <span class="tech-tag">SQL</span>
-                            <span class="tech-tag">Google Cloud</span>
-                            <span class="tech-tag">Power BI</span>
-                            <span class="tech-tag">Notion</span>
-                            <span class="tech-tag">Git</span>
+
+                    <div class="skill-bento-card glass-card">
+                        <div class="skill-card-header">
+                            <div class="skill-card-icon"><i class="fab fa-python"></i></div>
+                            <div>
+                                <h3 data-i18n="skills.cat2Title">Lenguajes &amp; Ciencia de Datos</h3>
+                                <span class="skill-card-sub" data-i18n="skills.cat2Sub">Análisis, Automatización y Machine Learning</span>
+                            </div>
+                        </div>
+                        <div class="skill-tags">
+                            <span class="skill-pill highlight">Python</span>
+                            <span class="skill-pill highlight">Pandas &amp; NumPy</span>
+                            <span class="skill-pill">Scikit-learn</span>
+                            <span class="skill-pill">Statsmodels</span>
+                            <span class="skill-pill">GeoPandas</span>
+                            <span class="skill-pill">Matplotlib &amp; Seaborn</span>
+                            <span class="skill-pill">SQL</span>
+                            <span class="skill-pill">Google Apps Script</span>
+                            <span class="skill-pill">HTML5</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-bento-card glass-card">
+                        <div class="skill-card-header">
+                            <div class="skill-card-icon"><i class="fas fa-chart-bar"></i></div>
+                            <div>
+                                <h3 data-i18n="skills.cat3Title">BI, Visualización &amp; Cloud</h3>
+                                <span class="skill-card-sub" data-i18n="skills.cat3Sub">Dashboards Ejecutivos y Reporting</span>
+                            </div>
+                        </div>
+                        <div class="skill-tags">
+                            <span class="skill-pill highlight">Power BI (DAX / Power Query)</span>
+                            <span class="skill-pill highlight">Looker Studio</span>
+                            <span class="skill-pill">Tableau</span>
+                            <span class="skill-pill">Excel Avanzado</span>
+                            <span class="skill-pill">Google Sheets</span>
+                            <span class="skill-pill">Google Cloud Platform (GCP)</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-bento-card glass-card">
+                        <div class="skill-card-header">
+                            <div class="skill-card-icon"><i class="fas fa-tools"></i></div>
+                            <div>
+                                <h3 data-i18n="skills.cat4Title">QA, Metodologías &amp; Soporte</h3>
+                                <span class="skill-card-sub" data-i18n="skills.cat4Sub">Pases Controlados y Gestión Ágil</span>
+                            </div>
+                        </div>
+                        <div class="skill-tags">
+                            <span class="skill-pill highlight">Git / GitHub</span>
+                            <span class="skill-pill highlight">QA en Entorno Testing</span>
+                            <span class="skill-pill">Scripts de Rollback</span>
+                            <span class="skill-pill">Análisis de Causa Raíz (RCA)</span>
+                            <span class="skill-pill">Scrum &amp; Dailys</span>
+                            <span class="skill-pill">Relevamiento de Requerimientos</span>
+                            <span class="skill-pill">Notion</span>
+                            <span class="skill-pill">Soporte Bilingüe (ES / EN C1)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education, Languages & Certificates Section -->
+        <section id="educacion" class="education">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow" data-i18n="edu.eyebrow">Aprendizaje Continuo</span>
+                    <h2 class="section-title" data-i18n="edu.title">Formación, Idiomas &amp; Certificados</h2>
+                    <p class="section-subtitle" data-i18n="edu.subtitle">Capacitación técnica continua en ingeniería de datos, analítica avanzada, BI y machine learning</p>
+                </div>
+
+                <div class="edu-lang-grid">
+                    <!-- Education List -->
+                    <div class="glass-card edu-card">
+                        <div class="edu-card-title">
+                            <i class="fas fa-graduation-cap"></i>
+                            <h3 data-i18n="edu.academicTitle">Educación y Certificaciones</h3>
+                        </div>
+                        <ul class="edu-list">
+                            <li class="edu-item featured-edu">
+                                <div class="edu-meta">
+                                    <h4>Machine Learning</h4>
+                                    <span class="edu-institution">Talento Tech</span>
+                                </div>
+                                <span class="edu-date">Mar 2026 – Jul 2026</span>
+                            </li>
+                            <li class="edu-item">
+                                <div class="edu-meta">
+                                    <h4>Business Intelligence / BI Analyst</h4>
+                                    <span class="edu-institution">Talento Tech</span>
+                                </div>
+                                <span class="edu-date">Mar 2025 – Jul 2025</span>
+                            </li>
+                            <li class="edu-item">
+                                <div class="edu-meta">
+                                    <h4>Data Analytics Bootcamp</h4>
+                                    <span class="edu-institution">Henry</span>
+                                </div>
+                                <span class="edu-date">Sep 2024 – Abr 2025</span>
+                            </li>
+                            <li class="edu-item">
+                                <div class="edu-meta">
+                                    <h4 data-i18n="edu.cac">Programación en Python</h4>
+                                    <span class="edu-institution">Codo a Codo</span>
+                                </div>
+                                <span class="edu-date">Feb 2024 – Jun 2024</span>
+                            </li>
+                            <li class="edu-item">
+                                <div class="edu-meta">
+                                    <h4 data-i18n="edu.ba">Habilidades Blandas y HTML</h4>
+                                    <span class="edu-institution">BA Multiplica</span>
+                                </div>
+                                <span class="edu-date">Nov 2023</span>
+                            </li>
+                            <li class="edu-item">
+                                <div class="edu-meta">
+                                    <h4 data-i18n="edu.eddis">Programador y Reparador de Celulares</h4>
+                                    <span class="edu-institution">Eddis Educativa</span>
+                                </div>
+                                <span class="edu-date">Nov 2020 – Mar 2021</span>
+                            </li>
+                            <li class="edu-item">
+                                <div class="edu-meta">
+                                    <h4 data-i18n="edu.school">Bachiller en Economía y Administración de Empresas</h4>
+                                    <span class="edu-institution">Colegio Siglo XXI</span>
+                                </div>
+                                <span class="edu-date">Mar 2010 – Nov 2016</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Languages Card -->
+                    <div class="glass-card lang-card">
+                        <div class="edu-card-title">
+                            <i class="fas fa-language"></i>
+                            <h3 data-i18n="edu.langTitle">Idiomas</h3>
+                        </div>
+                        <div class="lang-items">
+                            <div class="lang-item">
+                                <div class="lang-info">
+                                    <span class="lang-name" data-i18n="edu.esName">Español</span>
+                                    <span class="lang-level badge-primary" data-i18n="edu.esLevel">Nativo</span>
+                                </div>
+                                <p data-i18n="edu.esDesc">Comunicación ejecutiva, documentación técnica y atención directa a equipos y clientes.</p>
+                            </div>
+                            <div class="lang-item">
+                                <div class="lang-info">
+                                    <span class="lang-name" data-i18n="edu.enName">Inglés</span>
+                                    <span class="lang-level badge-accent" data-i18n="edu.enLevel">C1 Avanzado (Fluido)</span>
+                                </div>
+                                <p data-i18n="edu.enDesc">Fluido oral y escrito para entornos internacionales, documentación y reuniones técnicas.</p>
+                            </div>
+                            <div class="lang-item">
+                                <div class="lang-info">
+                                    <span class="lang-name" data-i18n="edu.ptName">Portugués</span>
+                                    <span class="lang-level badge-neutral" data-i18n="edu.ptLevel">Básico</span>
+                                </div>
+                                <p data-i18n="edu.ptDesc">Comprensión lectora y comunicación básica en contextos regionales.</p>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="IMG\AWC\Screenshot 2025-04-14 165923.png" alt="Análisis de Ventas">
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="https://drive.google.com/file/d/17pPIn2AauAdF_zR783PvbdHe0kSVVmg4/view?usp=sharing" class="project-link" title="Ver proyecto">
-                                    <i class="fas fa-eye"></i>
-                                </a>
-                                <a href="https://github.com/nikuvi/Adventures-Work-Cycles" class="project-link" title="Ver código">
-                                    <i class="fab fa-github"></i>
-                                </a>
+                <!-- Certificates Gallery -->
+                <div id="certificados" class="certificates-section">
+                    <h3 class="certificates-heading" data-i18n="certs.title">Certificados Verificados</h3>
+                    <p class="certificates-subtitle" data-i18n="certs.subtitle">Haz clic en cualquier diploma para ampliarlo</p>
+                    <div class="certificates-grid">
+                        <div class="certificate-card glass-card" tabindex="0" role="button">
+                            <div class="certificate-image">
+                                <img src="IMG/Certificates/Certificado Ingles C2.png" alt="Certificación de Inglés EF SET" loading="lazy">
+                                <div class="certificate-overlay">
+                                    <i class="fas fa-search-plus"></i>
+                                </div>
+                            </div>
+                            <div class="certificate-info">
+                                <h4 data-i18n="certs.c1Title">Certificación de Inglés</h4>
+                                <p>EF SET</p>
                             </div>
                         </div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Análisis de Ventas Adventures Work Cycles</h3>
-                        <p class="project-description">El objetivo principal del proyecto es optimizar la toma de decisiones estratégicas en "Adventures Work Cycles" mediante el análisis de datos sobre ventas, 
-                                                    inventario, clientes y tendencias del mercado.
-                                                    Dashboard en Power BI con métricas KPI en tiempo real, análisis de rentabilidad y visualizaciones interactivas para reportes ejecutivos.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Power BI</span>
-                            <span class="tech-tag">Power Query</span>
-                            <span class="tech-tag">DAX</span>
-                            <span class="tech-tag">Excel</span>
-                            <span class="tech-tag">SQL Server</span>
-                            <span class="tech-tag">Google Slides</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="IMG\DataWise\Screenshot 2025-08-12 160214.png" alt="Análisis de Ventas Datawise Consulting">
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="https://drive.google.com/file/d/1_fdov--9pqU3j8VLh6ASFKwg04S3Lgt-/view?usp=sharing" class="project-link" title="Ver proyecto">
-                                    <i class="fas fa-eye"></i>
-                                </a>
-                                <a href="https://github.com/nikuvi/DatawiseConsulting" class="project-link" title="Ver código">
-                                    <i class="fab fa-github"></i>
-                                </a>
+                        <div class="certificate-card glass-card" tabindex="0" role="button">
+                            <div class="certificate-image">
+                                <img src="IMG/Certificates/Diploma BI.jpg" alt="Certificado de BI Analyst - Talento Tech" loading="lazy">
+                                <div class="certificate-overlay">
+                                    <i class="fas fa-search-plus"></i>
+                                </div>
+                            </div>
+                            <div class="certificate-info">
+                                <h4>Business Intelligence / BI Analyst</h4>
+                                <p>Talento Tech</p>
                             </div>
                         </div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Análisis de Ventas DataWise Consulting</h3>
-                        <p class="project-description">Proyecto final del curso de Business Intelligence, 
-                                                    donde apliqué herramientas como Google Sheets y Looker Studio para desarrollar un dashboard interactivo con foco en un negocio de e-commerce.</br>
-                                                    Realicé un proceso completo de análisis que incluyó: </br>
-                                                    - Recolección y limpieza de datos.</br>
-                                                    - Análisis exploratorio con filtros por mes, región, cliente y método de pago.</br>
-                                                    - Visualización interactiva de KPIs clave: ventas, productos destacados, comportamiento de compra, entre otros.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Looker Studio</span>
-                            <span class="tech-tag">Google Slides</span>
-                            <span class="tech-tag">Google Docs</span>
-                            <span class="tech-tag">Apps Script</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="IMG\StreamSearcher\Screenshot 2025-04-14 172307.png" alt="Programa de Busqueda de Series y Películas">
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="https://drive.google.com/file/d/1ykR0bxiTmvw1uD82Ai3H8M-xnAgm1vlt/view?usp=sharing" class="project-link" title="Ver proyecto">
-                                    <i class="fas fa-eye"></i>
-                                </a>
-                                <a href="https://github.com/nikuvi/MyStreamerSearcher" class="project-link" title="Ver código">
-                                    <i class="fab fa-github"></i>
-                                </a>
+                        <div class="certificate-card glass-card" tabindex="0" role="button">
+                            <div class="certificate-image">
+                                <img src="IMG/Certificates/Diploma Henry.png" alt="Certificado de Data Analytics - Henry Bootcamp" loading="lazy">
+                                <div class="certificate-overlay">
+                                    <i class="fas fa-search-plus"></i>
+                                </div>
+                            </div>
+                            <div class="certificate-info">
+                                <h4>Data Analytics</h4>
+                                <p>Henry Bootcamp</p>
                             </div>
                         </div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Programa de Busqueda de Series y Películas</h3>
-                        <br class="project-description">Como proyecto final del curso de Python, nos pusimos el objetivo de crear un programa donde tengamos el acceso rápido 
-                                                        y seguro de los próximos estrenos de películas. Por esto creamos MyStreamerSearcher, 
-                                                        ya que este programa nos ayudará a encontrar lo que buscabamos, de una forma sencilla e intuitiva. </br>
-                                                        Todo el código fue creado en Python con los conocimientos previos adquiridos en el curso, 
-                                                        usamos librerias como Colorama para el estilo de la app y Json para los datos. </br>
-                                                        Utilizamos funciones, bucles, excepciones, opción de autenticación, listas y diccionarios. </br>
-                                                        Nuestro programa le va a permitir: </br>
-                                                        - Iniciar sesión con nombre de usuario y contraseña. </br>
-                                                        - Ver TODOS los estrenos del mes (mediante una lista de diccionarios). </br>
-                                                        - Buscar dentro de la lista de películas según diferentes filtros (en este caso genero y plataforma de streaming). </br>
-                                                        - Generar una lista de películas favoritas, poder ver dicha lista, agregar y eliminar contenido de la misma.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Python</span>
-                            <span class="tech-tag">Colorama</span>
-                            <span class="tech-tag">JSON</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="IMG\Covid\Screenshot 2025-04-14 172649.png" alt="Análisis de Covid">
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="https://drive.google.com/file/d/1cq0-9fVMncN2pcFhXqbNg8WRe0MSMicb/view?usp=sharing" class="project-link" title="Ver proyecto">
-                                    <i class="fas fa-eye"></i>
-                                </a>
-                                <a href="https://github.com/nikuvi/Biogenesys" class="project-link" title="Ver código">
-                                    <i class="fab fa-github"></i>
-                                </a>
+                        <div class="certificate-card glass-card" tabindex="0" role="button">
+                            <div class="certificate-image">
+                                <img src="IMG/Certificates/Diploma CaC.jpg" alt="Certificado de Python - Codo a Codo" loading="lazy">
+                                <div class="certificate-overlay">
+                                    <i class="fas fa-search-plus"></i>
+                                </div>
+                            </div>
+                            <div class="certificate-info">
+                                <h4 data-i18n="certs.c4Title">Programación en Python</h4>
+                                <p>Codo a Codo</p>
                             </div>
                         </div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Análisis de Covid (Biogenesys)</h3>
-                        <p class="project-description">El propósito del proyecto se basa en el análisis estratégico de datos con el fin de entender 
-                                                        y ayudar a la empresa Biogenesys a expandirse en latinoamérica. </br>
-                                                        Hemos realizado un análisis exploratorio de datos junto a técnicas de limpieza de los mismos, con los cuales,
-                                                        realizando diferentes gráficos y visualizaciones, nos encaminaron a entender la incidencia del Covid-19. </br>
-                                                        Con el fin de entender este análisis con mayor profundidad, hemos realizado un dashboard interactivo mediante el cual podremos elegir que datos explorar.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Power BI</span>
-                            <span class="tech-tag">Excel</span>
-                            <span class="tech-tag">Python</span>
-                            <span class="tech-tag">SQL</span>
-                            <span class="tech-tag">NumPy</span>
-                            <span class="tech-tag">Pandas</span>
-                            <span class="tech-tag">Matplotlib</span>
-                            <span class="tech-tag">GeoPandas</span>
-                            <span class="tech-tag">Seaborn</span>
-                            <span class="tech-tag">Scikit-learn</span>
+                        <div class="certificate-card glass-card" tabindex="0" role="button">
+                            <div class="certificate-image">
+                                <img src="IMG/Certificates/Diploma HTML y Hab Blandas.png" alt="Certificado de Habilidades Blandas y HTML - BA Multiplica" loading="lazy">
+                                <div class="certificate-overlay">
+                                    <i class="fas fa-search-plus"></i>
+                                </div>
+                            </div>
+                            <div class="certificate-info">
+                                <h4 data-i18n="certs.c5Title">Habilidades Blandas y HTML</h4>
+                                <p>BA Multiplica</p>
+                            </div>
+                        </div>
+                        <div class="certificate-card glass-card" tabindex="0" role="button">
+                            <div class="certificate-image">
+                                <img src="IMG/Certificates/Diploma EDDIS.jpg" alt="Certificado Programador y Reparador de Celulares - Eddis Educativa" loading="lazy">
+                                <div class="certificate-overlay">
+                                    <i class="fas fa-search-plus"></i>
+                                </div>
+                            </div>
+                            <div class="certificate-info">
+                                <h4 data-i18n="certs.c6Title">Programador y Reparador de Celulares</h4>
+                                <p>Eddis Educativa</p>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-   <!-- Sección Contacto -->
-    <section id="contacto" class="contact">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Hablemos de tu Proyecto</h2>
-                <p class="section-subtitle">¿Necesitas análisis de datos para tu empresa? ¡Estoy aquí para ayudarte!</p>
-            </div>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <h3>Información de Contacto</h3>
-                    <div class="contact-item">
-                        <i class="fas fa-envelope"></i>
-                        <div>
-                            <h4>Email</h4>
-                            <p>nicoleviviant@gmail.com</p>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-phone"></i>
-                        <div>
-                            <h4>Teléfono</h4>
-                            <p>+3489 516579</p>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <div>
-                            <h4>Ubicación</h4>
-                            <p>Buenos Aires, Argentina</p>
-                        </div>
-                    </div>
-                    <div class="contact-social">
-                        <a href="https://github.com/nikuvi" class="social-link" target="_blank">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        <a href="https://linkedin.com/in/nicoleviviant" class="social-link" target="_blank">
-                            <i class="fab fa-linkedin"></i>
-                        </a>
-                        <a href="mailto:nicoleviviant@gmail.com" class="social-link">
-                            <i class="fas fa-envelope"></i>
-                        </a>
-                    </div>
+        <!-- Projects Section -->
+        <section id="proyectos" class="projects">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow" data-i18n="projects.eyebrow">Casos Prácticos</span>
+                    <h2 class="section-title" data-i18n="projects.title">Proyectos Destacados</h2>
+                    <p class="section-subtitle" data-i18n="projects.subtitle">Selección de proyectos en ingeniería de datos, SQL Server, Business Intelligence, automatización y Python</p>
                 </div>
-                <form class="contact-form" id="contact-form" action="https://formspree.io/f/mgowzlna" method="POST">
-                    <div class="form-group">
-                        <input type="text" id="name" name="name" placeholder="Tu nombre completo" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="email" id="email" name="email" placeholder="Tu email" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="text" id="subject" name="subject" placeholder="Asunto del proyecto" required>
-                    </div>
-                    <div class="form-group">
-                        <textarea id="message" name="message" placeholder="Cuéntame sobre tu proyecto de análisis de datos..." rows="5" required></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary">
-                        <span>Enviar Mensaje</span>
-                        <i class="fas fa-paper-plane"></i>
-                    </button>
-                </form>
+
+                <!-- Project Category Filter -->
+                <div class="project-filters" role="group" aria-label="Filtrar proyectos por categoría">
+                    <button class="filter-btn active" data-filter="all" type="button" data-i18n="projects.filterAll">Todos</button>
+                    <button class="filter-btn" data-filter="data-eng" type="button" data-i18n="projects.filterDE">Data Engineering &amp; SQL</button>
+                    <button class="filter-btn" data-filter="bi" type="button" data-i18n="projects.filterBI">BI &amp; Dashboards</button>
+                    <button class="filter-btn" data-filter="python" type="button" data-i18n="projects.filterPy">Python &amp; ML</button>
+                </div>
+
+                <div class="projects-grid">
+                    <!-- Project 1: Gametime Stats NBA -->
+                    <article class="project-card glass-card" data-category="data-eng bi python">
+                        <div class="project-image">
+                            <img src="IMG/NBA/Screenshot 2025-05-21 181910.png" alt="Gametime Stats - Consultoría Analítica NBA" loading="lazy">
+                            <span class="project-period">Feb 2025 – Abr 2025</span>
+                            <div class="project-overlay">
+                                <div class="project-links">
+                                    <a href="https://drive.google.com/file/d/1Q1G8rHhd7GD-3TMGIMnVipnSqFbfm5iq/view?usp=sharing" class="project-link" target="_blank" rel="noopener noreferrer" title="Ver demo en video">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="https://github.com/nikuvi/Gametime-Stats---NBA-Data-Analytics-Consultancy" class="project-link" target="_blank" rel="noopener noreferrer" title="Ver código en GitHub">
+                                        <i class="fab fa-github"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title" data-i18n="projects.p1Title">Gametime Stats – Consultoría Analítica NBA</h3>
+                            <p class="project-description" data-i18n="projects.p1Desc">
+                                Experiencia aplicada en Henry Bootcamp: ingeniería de datos, data warehouse en SQL Server / GCP y modelos analíticos en Python para predecir métricas clave y optimizar el rendimiento táctico de Los Angeles Lakers mediante reportes en Power BI.
+                            </p>
+                            <div class="project-tech">
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">SQL Server</span>
+                                <span class="tech-tag">GCP</span>
+                                <span class="tech-tag">Power BI</span>
+                                <span class="tech-tag">Notion</span>
+                                <span class="tech-tag">Git</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: DataWise Consulting -->
+                    <article class="project-card glass-card" data-category="bi data-eng">
+                        <div class="project-image">
+                            <img src="IMG/DataWise/Screenshot 2025-08-12 160214.png" alt="DataWise Consulting - Business Intelligence E-Commerce" loading="lazy">
+                            <span class="project-period">May 2025 – Jul 2025</span>
+                            <div class="project-overlay">
+                                <div class="project-links">
+                                    <a href="https://drive.google.com/file/d/1_fdov--9pqU3j8VLh6ASFKwg04S3Lgt-/view?usp=sharing" class="project-link" target="_blank" rel="noopener noreferrer" title="Ver demo en video">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="https://github.com/nikuvi/DatawiseConsulting" class="project-link" target="_blank" rel="noopener noreferrer" title="Ver código en GitHub">
+                                        <i class="fab fa-github"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title" data-i18n="projects.p2Title">DataWise Consulting – BI E-Commerce</h3>
+                            <p class="project-description" data-i18n="projects.p2Desc">
+                                Proyecto final en Talento Tech: flujo automatizado de recolección y limpieza de datos desde Google Sheets con Apps Script, análisis exploratorio con filtros dinámicos y dashboard interactivo en Looker Studio sobre ventas, productos destacados y comportamiento de compra.
+                            </p>
+                            <div class="project-tech">
+                                <span class="tech-tag">Looker Studio</span>
+                                <span class="tech-tag">Google Sheets</span>
+                                <span class="tech-tag">Apps Script</span>
+                                <span class="tech-tag">Google Slides</span>
+                                <span class="tech-tag">Google Docs</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: Adventure Works Cycles -->
+                    <article class="project-card glass-card" data-category="data-eng bi">
+                        <div class="project-image">
+                            <img src="IMG/AWC/Screenshot 2025-04-14 165923.png" alt="Análisis de Ventas Adventures Work Cycles" loading="lazy">
+                            <div class="project-overlay">
+                                <div class="project-links">
+                                    <a href="https://drive.google.com/file/d/17pPIn2AauAdF_zR783PvbdHe0kSVVmg4/view?usp=sharing" class="project-link" target="_blank" rel="noopener noreferrer" title="Ver demo en video">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="https://github.com/nikuvi/Adventures-Work-Cycles" class="project-link" target="_blank" rel="noopener noreferrer" title="Ver código en GitHub">
+                                        <i class="fab fa-github"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title" data-i18n="projects.p3Title">Análisis de Ventas Adventures Work Cycles</h3>
+                            <p class="project-description" data-i18n="projects.p3Desc">
+                                Optimización de la toma de decisiones estratégicas mediante el análisis de ventas, inventario, clientes y tendencias del mercado. Modelado en SQL Server y dashboard ejecutivo en Power BI con KPIs en tiempo real y análisis de rentabilidad.
+                            </p>
+                            <div class="project-tech">
+                                <span class="tech-tag">Power BI</span>
+                                <span class="tech-tag">Power Query</span>
+                                <span class="tech-tag">DAX</span>
+                                <span class="tech-tag">SQL Server</span>
+                                <span class="tech-tag">Excel</span>
+                                <span class="tech-tag">Google Slides</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 4: Biogenesys Covid -->
+                    <article class="project-card glass-card" data-category="python bi data-eng">
+                        <div class="project-image">
+                            <img src="IMG/Covid/Screenshot 2025-04-14 172649.png" alt="Análisis de Covid Biogenesys" loading="lazy">
+                            <div class="project-overlay">
+                                <div class="project-links">
+                                    <a href="https://drive.google.com/file/d/1cq0-9fVMncN2pcFhXqbNg8WRe0MSMicb/view?usp=sharing" class="project-link" target="_blank" rel="noopener noreferrer" title="Ver demo en video">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="https://github.com/nikuvi/Biogenesys" class="project-link" target="_blank" rel="noopener noreferrer" title="Ver código en GitHub">
+                                        <i class="fab fa-github"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title" data-i18n="projects.p4Title">Análisis Estratégico COVID-19 (Biogenesys)</h3>
+                            <p class="project-description" data-i18n="projects.p4Desc">
+                                Análisis exploratorio, limpieza y modelado geoespacial para respaldar la expansión de Biogenesys en Latinoamérica. Integración de Python (Pandas, GeoPandas, Scikit-learn), SQL y un dashboard interactivo en Power BI para explorar la incidencia regional.
+                            </p>
+                            <div class="project-tech">
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">Pandas</span>
+                                <span class="tech-tag">GeoPandas</span>
+                                <span class="tech-tag">Scikit-learn</span>
+                                <span class="tech-tag">SQL</span>
+                                <span class="tech-tag">Power BI</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 5: MyStreamerSearcher -->
+                    <article class="project-card glass-card" data-category="python">
+                        <div class="project-image">
+                            <img src="IMG/StreamSearcher/Screenshot 2025-04-14 172307.png" alt="MyStreamerSearcher - Buscador de Series y Películas" loading="lazy">
+                            <div class="project-overlay">
+                                <div class="project-links">
+                                    <a href="https://drive.google.com/file/d/1ykR0bxiTmvw1uD82Ai3H8M-xnAgm1vlt/view?usp=sharing" class="project-link" target="_blank" rel="noopener noreferrer" title="Ver demo en video">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="https://github.com/nikuvi/MyStreamerSearcher" class="project-link" target="_blank" rel="noopener noreferrer" title="Ver código en GitHub">
+                                        <i class="fab fa-github"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title" data-i18n="projects.p5Title">MyStreamerSearcher – Buscador en Python</h3>
+                            <p class="project-description" data-i18n="projects.p5Desc">
+                                Proyecto final de Programación en Python: aplicación interactiva con autenticación de usuarios, persistencia en JSON y filtros por género y plataforma de streaming para consultar estrenos del mes y gestionar listas de favoritos.
+                            </p>
+                            <div class="project-tech">
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">Colorama</span>
+                                <span class="tech-tag">JSON</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contacto" class="contact">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow" data-i18n="contact.eyebrow">Conectemos</span>
+                    <h2 class="section-title" data-i18n="contact.title">Hablemos de tu Proyecto o Equipo</h2>
+                    <p class="section-subtitle" data-i18n="contact.subtitle">Disponible para roles de Data Engineer, Data Analyst o proyectos de optimización SQL &amp; BI (Remoto / Híbrido)</p>
+                </div>
+
+                <div class="contact-content">
+                    <div class="contact-info glass-card">
+                        <h3 data-i18n="contact.infoTitle">Información de Contacto</h3>
+
+                        <div class="contact-item">
+                            <div class="contact-icon-wrap"><i class="fas fa-envelope"></i></div>
+                            <div>
+                                <h4>Email</h4>
+                                <a href="mailto:nicoleviviant@gmail.com">nicoleviviant@gmail.com</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon-wrap"><i class="fas fa-phone"></i></div>
+                            <div>
+                                <h4 data-i18n="contact.phoneLabel">Teléfono</h4>
+                                <a href="tel:+5493489516579">+54 9 3489-516579</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon-wrap"><i class="fas fa-map-marker-alt"></i></div>
+                            <div>
+                                <h4 data-i18n="contact.locationLabel">Ubicación</h4>
+                                <p data-i18n="contact.locationValue">Buenos Aires, Argentina (Remoto / Híbrido)</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-cv-box">
+                            <p data-i18n="contact.cvPrompt">¿Querés revisar mi currículum completo en formato imprimible o PDF?</p>
+                            <a href="cv.html?lang=es" id="contact-cv-btn" class="btn btn-glass btn-sm">
+                                <i class="fas fa-file-download"></i>
+                                <span data-i18n="contact.cvBtn">Abrir CV (Español / English)</span>
+                            </a>
+                        </div>
+
+                        <div class="contact-social">
+                            <a href="https://github.com/nikuvi" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/nicoleviviant/" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="mailto:nicoleviviant@gmail.com" class="social-link" aria-label="Email">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <form class="contact-form glass-card" id="contact-form" action="https://formspree.io/f/mgowzlna" method="POST">
+                        <div class="form-group">
+                            <label for="name" data-i18n="contact.nameLabel">Nombre completo</label>
+                            <input type="text" id="name" name="name" placeholder="Tu nombre completo" data-i18n-placeholder="contact.namePh" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" data-i18n="contact.emailLabel">Correo electrónico</label>
+                            <input type="email" id="email" name="email" placeholder="tu@email.com" data-i18n-placeholder="contact.emailPh" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject" data-i18n="contact.subjectLabel">Asunto</label>
+                            <input type="text" id="subject" name="subject" placeholder="Oportunidad laboral o proyecto de datos" data-i18n-placeholder="contact.subjectPh" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message" data-i18n="contact.messageLabel">Mensaje</label>
+                            <textarea id="message" name="message" placeholder="Cuéntame sobre el puesto, equipo o proyecto..." data-i18n-placeholder="contact.messagePh" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <span data-i18n="contact.submitBtn">Enviar Mensaje</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
-                <p>&copy; 2025 Nicole Viviant - Analista de Datos. Todos los derechos reservados.</p>
-                <p>Transformando datos en decisiones inteligentes ☕</p>
+                <p data-i18n="footer.copy">&copy; 2026 Nicole Viviant — Data Engineer &amp; Data Analyst. Todos los derechos reservados.</p>
+                <p class="footer-tagline" data-i18n="footer.tagline">Arquitecturas de datos eficientes, SQL Server de alto rendimiento y decisiones impulsadas por datos.</p>
             </div>
         </div>
     </footer>
 
-    <!-- Modal para certificados -->
-    <div id="certificate-modal" class="modal">
-        <span class="modal-close">&times;</span>
-        <img class="modal-content" id="modal-img">
+    <!-- Certificate Lightbox Modal -->
+    <div id="certificate-modal" class="modal" role="dialog" aria-modal="true" aria-label="Vista previa de certificado">
+        <button class="modal-close" type="button" aria-label="Cerrar">&times;</button>
+        <img class="modal-content" id="modal-img" alt="Certificado ampliado">
     </div>
 
     <script src="scripts.js"></script>
