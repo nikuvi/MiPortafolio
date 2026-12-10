@@ -1,706 +1,521 @@
-// Variables globales
-let currentTheme = localStorage.getItem('theme') || 'light';
+// Global State
+let currentTheme = localStorage.getItem('theme') || 'dark';
+let currentLang = new URLSearchParams(window.location.search).get('lang') || localStorage.getItem('portfolio-lang') || 'es';
 
-// Inicialización del DOM
-document.addEventListener('DOMContentLoaded', function() {
+if (currentLang !== 'es' && currentLang !== 'en') {
+    currentLang = 'es';
+}
+
+// Complete Bilingual Dictionary (ES / EN)
+const translations = {
+    es: {
+        'meta.title': 'Nicole Viviant | Data Engineer & Data Analyst',
+        'nav.home': 'Inicio',
+        'nav.about': 'Experiencia',
+        'nav.skills': 'Habilidades',
+        'nav.education': 'Formación',
+        'nav.projects': 'Proyectos',
+        'nav.contact': 'Contacto',
+        'hero.badge': 'Inglés C1 Avanzado • Disponible Remoto / Híbrido',
+        'hero.greeting': 'Hola, soy',
+        'hero.role': 'Data Engineer & Data Analyst',
+        'hero.description': 'Diseño arquitecturas de datos, optimizo procedimientos almacenados en SQL Server (T-SQL), automatizo procesos ETL/jobs y desarrollo soluciones de Business Intelligence en entornos productivos. Combino rigor técnico —reduciendo tiempos de ejecución entre un 45% y un 80%— con +7 años de trayectoria en trato con clientes y stakeholders.',
+        'hero.ctaProjects': 'Ver Proyectos',
+        'hero.ctaCV': 'Ver / Descargar CV',
+        'hero.ctaContact': 'Contáctame',
+        'metrics.m1Label': 'Tuning en Job Nocturno',
+        'metrics.m1Desc': 'De 153 s a 30 s; cuello de botella de ~123 s a <10 ms con CROSS APPLY + Index Seek.',
+        'metrics.m2Label': 'SPs Operativos Diarios',
+        'metrics.m2Desc': '45.3% promedio y hasta 57.3% de mejora, logrando respuestas interactivas por debajo de 1 s.',
+        'metrics.m3Label': 'QA & Control Transaccional',
+        'metrics.m3Desc': 'Validación bidireccional con EXCEPT, concurrencia con sp_getapplock y scripts de rollback.',
+        'metrics.m4Label': 'Inglés Fluido & Clientes',
+        'metrics.m4Desc': '+7 años de experiencia con clientes y relevamiento directo con stakeholders.',
+        'about.eyebrow': 'Trayectoria Profesional',
+        'about.title': 'Experiencia & Perfil',
+        'about.subtitle': 'Ingeniería de datos en producción, optimización SQL Server y comunicación efectiva con áreas de negocio',
+        'about.profileTitle': 'Enfoque Técnico y de Negocio',
+        'about.p1': 'Como Data Engineer & Data Analyst, me especializo en el diseño de arquitecturas de datos, refactorización set-based en SQL Server (T-SQL), automatización de pipelines nocturnos con SQL Server Agent Jobs y construcción de tableros ejecutivos en Looker Studio y Power BI.',
+        'about.p2': 'Mi diferencial nace de combinar ingeniería SQL de alto rendimiento —con foco en integridad transaccional, portabilidad multi-ambiente y QA riguroso— con más de 7 años en atención al cliente y gestión operativa, lo que me permite traducir necesidades reales de usuarios en soluciones de datos confiables.',
+        'about.pillar1Title': 'Refactorización Set-Based',
+        'about.pillar1Desc': 'Reemplazo de patrones costosos por CROSS APPLY, CTEs, tablas temporales indexadas y reducción de lecturas remotas a Linked Server.',
+        'about.pillar2Title': 'Confiabilidad en Producción',
+        'about.pillar2Desc': 'Transacciones cortas TRY...CATCH, bloqueos controlados (sp_getapplock, UPDLOCK, HOLDLOCK) y validación bidireccional con EXCEPT.',
+        'about.pillar3Title': 'BI & Capa Analítica',
+        'about.pillar3Desc': 'Vistas y tablas analíticas diarias para Logística y RRHH en Looker Studio, Power BI (DAX) y aplicaciones internas.',
+        'about.pillar4Title': 'Stakeholders & Soporte',
+        'about.pillar4Desc': 'Relevamiento por Google Meet, documentación formal, estimación ágil en dailys y soporte funcional en Español e Inglés C1.',
+        'exp.pennaRole': 'Data Engineer / Data Analyst',
+        'exp.pennaDate': 'Sep 2025 – Dic 2026 (1 año y 4 meses)',
+        'exp.pennaB1': '<strong>Optimización SQL y Refactorización:</strong> Optimicé stored procedures críticos del módulo operativo de Eventos de Choferes, logrando 45.3% de mejora promedio y 52.0% en operaciones interactivas diarias (< 1 s, hasta 57.3%) mediante acotamiento incremental, consolidación de updates y reducción de lecturas a Linked Server (de 3 a 1).',
+        'exp.pennaB2': '<strong>Tuning de Jobs Nocturnos:</strong> Refactoricé un SP crítico en un job nocturno de sincronización de flota, reduciendo 80.2% el tiempo total (153 s a 30 s) y bajando el cuello de botella de ~123 s a < 10 ms al reemplazar ROW_NUMBER() por CROSS APPLY con TOP (1) sobre índice clustered (Index Seek) y tablas temporales indexadas.',
+        'exp.pennaB3': '<strong>Automatización ETL & Agent Jobs:</strong> Diseñé, desarrollé y mantuve SQL Server Agent Jobs, stored procedures y tablas indexadas para actualizar diariamente métricas de RRHH y Logística (choferes, unidades, talleres y proveedores) con detección temprana de anomalías de costos.',
+        'exp.pennaB4': '<strong>Arquitectura BI & Seguridad Transaccional:</strong> Modelé vistas analíticas para Looker Studio y la app web interna. Estandaricé transacciones cortas (TRY...CATCH, BEGIN TRAN / COMMIT / ROLLBACK), sp_getapplock, COLLATE DATABASE_DEFAULT, conversión UTC a UTC-3 sin alterar histórico, QA bidireccional con EXCEPT (0 diferencias) y scripts de rollback.',
+        'exp.pennaB5': '<strong>Relevamiento y Metodología Ágil:</strong> Relevé requerimientos con referentes de Logística y RRHH en Google Meet, formalicé definiciones por email, estimé plazos junto al liderazgo técnico y realicé seguimiento diario en dailys.',
+        'exp.opsRole': 'Operaciones, Sistemas POS y Atención al Cliente',
+        'exp.opsCompany': 'Comercios Gastronómicos y Recreativos',
+        'exp.opsDate': 'Dic 2016 – May 2024 (+7 años)',
+        'exp.opsB1': 'Gestión operativa integral en entornos de alta demanda: atención personalizada al público, resolución ágil de consultas y reclamos.',
+        'exp.opsB2': 'Operación diaria de sistemas POS y bases de datos comerciales, apertura, cobros, cierres y arqueos de caja sin desvíos.',
+        'exp.opsB3': 'Control de stock, trazabilidad de caducidades, reposición y coordinación cotidiana con proveedores y preventistas.',
+        'skills.eyebrow': 'Stack Tecnológico',
+        'skills.title': 'Habilidades Técnicas',
+        'skills.subtitle': 'Herramientas, lenguajes y prácticas aplicadas en entornos productivos y proyectos de datos',
+        'skills.cat1Title': 'Bases de Datos & Data Engineering',
+        'skills.cat1Sub': 'Tuning, ETL/ELT y Control Transaccional',
+        'skills.cat2Title': 'Lenguajes & Ciencia de Datos',
+        'skills.cat2Sub': 'Análisis, Automatización y Machine Learning',
+        'skills.cat3Title': 'BI, Visualización & Cloud',
+        'skills.cat3Sub': 'Dashboards Ejecutivos y Reporting',
+        'skills.cat4Title': 'QA, Metodologías & Soporte',
+        'skills.cat4Sub': 'Pases Controlados y Gestión Ágil',
+        'edu.eyebrow': 'Aprendizaje Continuo',
+        'edu.title': 'Formación, Idiomas & Certificados',
+        'edu.subtitle': 'Capacitación técnica continua en ingeniería de datos, analítica avanzada, BI y machine learning',
+        'edu.academicTitle': 'Educación y Certificaciones',
+        'edu.cac': 'Programación en Python',
+        'edu.ba': 'Habilidades Blandas y HTML',
+        'edu.eddis': 'Programador y Reparador de Celulares',
+        'edu.school': 'Bachiller en Economía y Administración de Empresas',
+        'edu.langTitle': 'Idiomas',
+        'edu.esName': 'Español',
+        'edu.esLevel': 'Nativo',
+        'edu.esDesc': 'Comunicación ejecutiva, documentación técnica y atención directa a equipos y clientes.',
+        'edu.enName': 'Inglés',
+        'edu.enLevel': 'C1 Avanzado (Fluido)',
+        'edu.enDesc': 'Fluido oral y escrito para entornos internacionales, documentación y reuniones técnicas.',
+        'edu.ptName': 'Portugués',
+        'edu.ptLevel': 'Básico',
+        'edu.ptDesc': 'Comprensión lectora y comunicación básica en contextos regionales.',
+        'certs.title': 'Certificados Verificados',
+        'certs.subtitle': 'Haz clic en cualquier diploma para ampliarlo',
+        'certs.c1Title': 'Certificación de Inglés',
+        'certs.c4Title': 'Programación en Python',
+        'certs.c5Title': 'Habilidades Blandas y HTML',
+        'certs.c6Title': 'Programador y Reparador de Celulares',
+        'projects.eyebrow': 'Casos Prácticos',
+        'projects.title': 'Proyectos Destacados',
+        'projects.subtitle': 'Selección de proyectos en ingeniería de datos, SQL Server, Business Intelligence, automatización y Python',
+        'projects.filterAll': 'Todos',
+        'projects.filterDE': 'Data Engineering & SQL',
+        'projects.filterBI': 'BI & Dashboards',
+        'projects.filterPy': 'Python & ML',
+        'projects.p1Title': 'Gametime Stats – Consultoría Analítica NBA',
+        'projects.p1Desc': 'Experiencia aplicada en Henry Bootcamp: ingeniería de datos, data warehouse en SQL Server / GCP y modelos analíticos en Python para predecir métricas clave y optimizar el rendimiento táctico de Los Angeles Lakers mediante reportes en Power BI.',
+        'projects.p2Title': 'DataWise Consulting – BI E-Commerce',
+        'projects.p2Desc': 'Proyecto final en Talento Tech: flujo automatizado de recolección y limpieza de datos desde Google Sheets con Apps Script, análisis exploratorio con filtros dinámicos y dashboard interactivo en Looker Studio sobre ventas, productos destacados y comportamiento de compra.',
+        'projects.p3Title': 'Análisis de Ventas Adventures Work Cycles',
+        'projects.p3Desc': 'Optimización de la toma de decisiones estratégicas mediante el análisis de ventas, inventario, clientes y tendencias del mercado. Modelado en SQL Server y dashboard ejecutivo en Power BI con KPIs en tiempo real y análisis de rentabilidad.',
+        'projects.p4Title': 'Análisis Estratégico COVID-19 (Biogenesys)',
+        'projects.p4Desc': 'Análisis exploratorio, limpieza y modelado geoespacial para respaldar la expansión de Biogenesys en Latinoamérica. Integración de Python (Pandas, GeoPandas, Scikit-learn), SQL y un dashboard interactivo en Power BI para explorar la incidencia regional.',
+        'projects.p5Title': 'MyStreamerSearcher – Buscador en Python',
+        'projects.p5Desc': 'Proyecto final de Programación en Python: aplicación interactiva con autenticación de usuarios, persistencia en JSON y filtros por género y plataforma de streaming para consultar estrenos del mes y gestionar listas de favoritos.',
+        'contact.eyebrow': 'Conectemos',
+        'contact.title': 'Hablemos de tu Proyecto o Equipo',
+        'contact.subtitle': 'Disponible para roles de Data Engineer, Data Analyst o proyectos de optimización SQL & BI (Remoto / Híbrido)',
+        'contact.infoTitle': 'Información de Contacto',
+        'contact.phoneLabel': 'Teléfono',
+        'contact.locationLabel': 'Ubicación',
+        'contact.locationValue': 'Buenos Aires, Argentina (Remoto / Híbrido)',
+        'contact.cvPrompt': '¿Querés revisar mi currículum completo en formato imprimible o PDF?',
+        'contact.cvBtn': 'Abrir CV (Español / English)',
+        'contact.nameLabel': 'Nombre completo',
+        'contact.namePh': 'Tu nombre completo',
+        'contact.emailLabel': 'Correo electrónico',
+        'contact.emailPh': 'tu@email.com',
+        'contact.subjectLabel': 'Asunto',
+        'contact.subjectPh': 'Oportunidad laboral o proyecto de datos',
+        'contact.messageLabel': 'Mensaje',
+        'contact.messagePh': 'Cuéntame sobre el puesto, equipo o proyecto...',
+        'contact.submitBtn': 'Enviar Mensaje',
+        'footer.copy': '© 2026 Nicole Viviant — Data Engineer & Data Analyst. Todos los derechos reservados.',
+        'footer.tagline': 'Arquitecturas de datos eficientes, SQL Server de alto rendimiento y decisiones impulsadas por datos.',
+        'form.sending': 'Enviando...',
+        'form.success': '¡Mensaje enviado correctamente! Me pondré en contacto contigo pronto.',
+        'form.error': 'Hubo un error al enviar el mensaje. Por favor, intenta nuevamente.',
+        'form.networkError': 'Error de conexión. Verifica tu internet e intenta nuevamente.',
+        'form.req': 'Este campo es obligatorio',
+        'form.invalidEmail': 'Por favor, ingresa un email válido',
+        'form.shortName': 'El nombre debe tener al menos 2 caracteres'
+    },
+    en: {
+        'meta.title': 'Nicole Viviant | Data Engineer & Data Analyst',
+        'nav.home': 'Home',
+        'nav.about': 'Experience',
+        'nav.skills': 'Skills',
+        'nav.education': 'Education',
+        'nav.projects': 'Projects',
+        'nav.contact': 'Contact',
+        'hero.badge': 'C1 Advanced English • Open to Remote / Hybrid',
+        'hero.greeting': "Hi, I'm",
+        'hero.role': 'Data Engineer & Data Analyst',
+        'hero.description': 'I design data architectures, optimize SQL Server (T-SQL) stored procedures, automate ETL/job pipelines, and build production Business Intelligence solutions. I combine hands-on engineering—cutting execution times by 45% to 80%—with 7+ years of client-facing and stakeholder communication experience.',
+        'hero.ctaProjects': 'View Projects',
+        'hero.ctaCV': 'View / Download CV',
+        'hero.ctaContact': 'Contact Me',
+        'metrics.m1Label': 'Nightly Job Tuning',
+        'metrics.m1Desc': 'Reduced from 153s to 30s; bottleneck cut from ~123s to <10ms using CROSS APPLY + Index Seek.',
+        'metrics.m2Label': 'Daily Operational SPs',
+        'metrics.m2Desc': '45.3% average and up to 57.3% speedup, keeping interactive user actions under 1 second.',
+        'metrics.m3Label': 'QA & Transaction Safety',
+        'metrics.m3Desc': 'Bidirectional EXCEPT validation, sp_getapplock concurrency control, and rollback scripts.',
+        'metrics.m4Label': 'Fluent English & Clients',
+        'metrics.m4Desc': '7+ years of customer-facing operations and direct requirements gathering with stakeholders.',
+        'about.eyebrow': 'Career Journey',
+        'about.title': 'Experience & Profile',
+        'about.subtitle': 'Production data engineering, SQL Server optimization, and clear alignment with business teams',
+        'about.profileTitle': 'Technical & Business Focus',
+        'about.p1': 'As a Data Engineer & Data Analyst, I specialize in data architecture design, set-based T-SQL refactoring in SQL Server, nightly ETL automation with SQL Server Agent Jobs, and executive BI dashboards in Looker Studio and Power BI.',
+        'about.p2': 'My edge comes from pairing high-performance SQL engineering—with strict transactional safety, multi-environment portability, and QA rigor—with 7+ years in customer operations, enabling me to turn real user pain points into reliable data products.',
+        'about.pillar1Title': 'Set-Based Refactoring',
+        'about.pillar1Desc': 'Replacing costly patterns with CROSS APPLY, CTEs, indexed temp tables, and reducing remote Linked Server reads.',
+        'about.pillar2Title': 'Production Reliability',
+        'about.pillar2Desc': 'Short TRY...CATCH transactions, concurrency locks (sp_getapplock, UPDLOCK, HOLDLOCK), and EXCEPT data validation.',
+        'about.pillar3Title': 'BI & Analytical Layer',
+        'about.pillar3Desc': 'Daily analytical views and indexed tables powering Logistics & HR dashboards in Looker Studio, Power BI (DAX), and internal apps.',
+        'about.pillar4Title': 'Stakeholders & Support',
+        'about.pillar4Desc': 'Requirements gathering via Google Meet, formal email specs, agile daily tracking, and bilingual support (ES / EN C1).',
+        'exp.pennaRole': 'Data Engineer / Data Analyst',
+        'exp.pennaDate': 'Sep 2025 – Dec 2026 (1 yr 4 mos)',
+        'exp.pennaB1': '<strong>SQL Optimization & Refactoring:</strong> Optimized critical stored procedures in the Driver Events module, achieving 45.3% average speedup and 52.0% on daily interactive actions (< 1s, up to 57.3%) via incremental range scoping, consolidated updates, and cutting Linked Server reads from 3 to 1.',
+        'exp.pennaB2': '<strong>Nightly Pipeline Tuning:</strong> Refactored a critical stored procedure inside a nightly fleet-sync job, achieving an 80.2% runtime reduction (153s to 30s) and cutting the ~123s bottleneck to < 10ms by replacing ROW_NUMBER() with CROSS APPLY TOP (1) over a clustered index (Index Seek) and indexed temp tables.',
+        'exp.pennaB3': '<strong>ETL Automation & Agent Jobs:</strong> Designed, built, and maintained SQL Server Agent Jobs, stored procedures, and indexed tables feeding daily HR and Logistics dashboards (drivers, fleet units, workshops, and vendors) with early cost-anomaly detection.',
+        'exp.pennaB4': '<strong>BI Architecture & Transaction Safety:</strong> Modeled analytical views for Looker Studio and internal web tools. Standardized short transactions (TRY...CATCH, BEGIN TRAN / COMMIT / ROLLBACK), sp_getapplock concurrency, COLLATE DATABASE_DEFAULT portability, UTC to UTC-3 adjustment, bidirectional EXCEPT QA (0 diffs), and rollback scripts.',
+        'exp.pennaB5': '<strong>Requirements & Agile Delivery:</strong> Gathered requirements with Logistics and HR stakeholders via Google Meet, formalized specs by email, estimated timelines with tech leads, and tracked progress in daily stand-ups.',
+        'exp.opsRole': 'Operations, POS Systems & Customer Service',
+        'exp.opsCompany': 'Retail, Hospitality & Recreation Venues',
+        'exp.opsDate': 'Dec 2016 – May 2024 (7+ yrs)',
+        'exp.opsB1': 'End-to-end operations in fast-paced environments: personalized customer assistance and agile issue/complaint resolution.',
+        'exp.opsB2': 'Daily operation of POS systems and commercial databases, cash register openings, reconciliations, and accurate sales logging.',
+        'exp.opsB3': 'Inventory control, expiration tracking, restocking, and daily coordination with suppliers and distributors.',
+        'skills.eyebrow': 'Tech Stack',
+        'skills.title': 'Technical Skills',
+        'skills.subtitle': 'Languages, database engineering practices, and BI tools applied in production and analytics projects',
+        'skills.cat1Title': 'Databases & Data Engineering',
+        'skills.cat1Sub': 'SQL Tuning, ETL/ELT & Transaction Control',
+        'skills.cat2Title': 'Languages & Data Science',
+        'skills.cat2Sub': 'Analytics, Scripting & Machine Learning',
+        'skills.cat3Title': 'BI, Visualization & Cloud',
+        'skills.cat3Sub': 'Executive Dashboards & Reporting',
+        'skills.cat4Title': 'QA, Methodologies & Support',
+        'skills.cat4Sub': 'Controlled Releases & Agile Delivery',
+        'edu.eyebrow': 'Continuous Learning',
+        'edu.title': 'Education, Languages & Certificates',
+        'edu.subtitle': 'Ongoing technical training in data engineering, advanced analytics, BI, and machine learning',
+        'edu.academicTitle': 'Education & Certifications',
+        'edu.cac': 'Python Programming',
+        'edu.ba': 'Soft Skills & HTML',
+        'edu.eddis': 'Mobile Device Repair & Programming',
+        'edu.school': 'High School Diploma in Economics & Business Administration',
+        'edu.langTitle': 'Languages',
+        'edu.esName': 'Spanish',
+        'edu.esLevel': 'Native',
+        'edu.esDesc': 'Executive communication, technical documentation, and direct support for teams and clients.',
+        'edu.enName': 'English',
+        'edu.enLevel': 'C1 Advanced (Fluent)',
+        'edu.enDesc': 'Fluent spoken and written English for international teams, documentation, and technical meetings.',
+        'edu.ptName': 'Portuguese',
+        'edu.ptLevel': 'Basic',
+        'edu.ptDesc': 'Reading comprehension and basic communication in regional contexts.',
+        'certs.title': 'Verified Certificates',
+        'certs.subtitle': 'Click any certificate to inspect it in full size',
+        'certs.c1Title': 'English Proficiency Certificate',
+        'certs.c4Title': 'Python Programming',
+        'certs.c5Title': 'Soft Skills & HTML',
+        'certs.c6Title': 'Mobile Device Repair & Programming',
+        'projects.eyebrow': 'Case Studies',
+        'projects.title': 'Featured Projects',
+        'projects.subtitle': 'Selected work in data engineering, SQL Server, Business Intelligence, automation, and Python',
+        'projects.filterAll': 'All',
+        'projects.filterDE': 'Data Engineering & SQL',
+        'projects.filterBI': 'BI & Dashboards',
+        'projects.filterPy': 'Python & ML',
+        'projects.p1Title': 'Gametime Stats – NBA Analytics Consultancy',
+        'projects.p1Desc': 'Applied project at Henry Bootcamp: data engineering, SQL Server / GCP data warehouse, and Python analytical models to forecast key metrics and optimize tactical performance for the Los Angeles Lakers via Power BI reports.',
+        'projects.p2Title': 'DataWise Consulting – E-Commerce BI',
+        'projects.p2Desc': 'Talento Tech capstone project: automated data ingestion and cleaning pipeline from Google Sheets using Apps Script, exploratory analysis, and an interactive Looker Studio dashboard tracking sales, top products, and buyer behavior.',
+        'projects.p3Title': 'Adventure Works Cycles Sales Analytics',
+        'projects.p3Desc': 'Strategic decision-support project analyzing sales, inventory, customers, and market trends. Backed by SQL Server modeling and an executive Power BI dashboard with real-time KPIs and profitability analysis.',
+        'projects.p4Title': 'COVID-19 Strategic Analysis (Biogenesys)',
+        'projects.p4Desc': 'Exploratory analysis, data cleaning, and geospatial modeling supporting Biogenesys LATAM expansion. Combines Python (Pandas, GeoPandas, Scikit-learn), SQL, and an interactive Power BI dashboard.',
+        'projects.p5Title': 'MyStreamerSearcher – Python CLI App',
+        'projects.p5Desc': 'Python Programming final project: interactive application featuring user authentication, JSON persistence, and genre/streaming-platform filters to browse upcoming releases and manage watchlists.',
+        'contact.eyebrow': "Let's Connect",
+        'contact.title': "Let's Talk About Your Project or Team",
+        'contact.subtitle': 'Open to Data Engineer, Data Analyst, or SQL & BI optimization roles (Remote / Hybrid)',
+        'contact.infoTitle': 'Contact Information',
+        'contact.phoneLabel': 'Phone',
+        'contact.locationLabel': 'Location',
+        'contact.locationValue': 'Buenos Aires, Argentina (Remote / Hybrid)',
+        'contact.cvPrompt': 'Want to review my full resume in a clean printable or PDF format?',
+        'contact.cvBtn': 'Open CV (Español / English)',
+        'contact.nameLabel': 'Full Name',
+        'contact.namePh': 'Your full name',
+        'contact.emailLabel': 'Email Address',
+        'contact.emailPh': 'you@email.com',
+        'contact.subjectLabel': 'Subject',
+        'contact.subjectPh': 'Job opportunity or data project',
+        'contact.messageLabel': 'Message',
+        'contact.messagePh': 'Tell me about the role, team, or project...',
+        'contact.submitBtn': 'Send Message',
+        'footer.copy': '© 2026 Nicole Viviant — Data Engineer & Data Analyst. All rights reserved.',
+        'footer.tagline': 'Efficient data architectures, high-performance SQL Server, and data-driven decisions.',
+        'form.sending': 'Sending...',
+        'form.success': 'Message sent successfully! I will get back to you soon.',
+        'form.error': 'There was an error sending your message. Please try again.',
+        'form.networkError': 'Connection error. Please check your internet and try again.',
+        'form.req': 'This field is required',
+        'form.invalidEmail': 'Please enter a valid email address',
+        'form.shortName': 'Name must be at least 2 characters long'
+    }
+};
+
+function t(key) {
+    return (translations[currentLang] && translations[currentLang][key]) || translations.es[key] || key;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
     initializeTheme();
+    initializeLanguage();
     initializeNavigation();
-    initializeAnimations();
-    initializeSkillBars();
-    initializeContactForm();
-    initializeCounters();
-    initializeSmoothScrolling();
-    initializeFloatingElements();
-    initializeIntersectionObserver();
+    initializeProjectFilters();
+    initializeFloatingChips();
+    initializeScrollReveal();
     initializeCertificateModal();
+    initializeContactForm();
+    initializeAccessibility();
 });
 
-// Gestión del tema (modo oscuro/claro)
+// Theme Management
 function initializeTheme() {
     const themeToggle = document.getElementById('theme-toggle');
     const html = document.documentElement;
-    
-    // Aplicar tema guardado
+
     html.setAttribute('data-theme', currentTheme);
     updateThemeIcon(currentTheme);
-    
-    // Event listener para cambiar tema
-    themeToggle.addEventListener('click', function() {
-        currentTheme = currentTheme === 'light' ? 'dark' : 'light';
-        html.setAttribute('data-theme', currentTheme);
-        localStorage.setItem('theme', currentTheme);
-        updateThemeIcon(currentTheme);
-        
-        // Animación de transición suave
-        document.body.style.transition = 'background-color 0.3s ease, color 0.3s ease';
-        setTimeout(() => {
-            document.body.style.transition = '';
-        }, 300);
-    });
-}
 
-function updateThemeIcon(theme) {
-    const themeToggle = document.getElementById('theme-toggle');
-    const icon = themeToggle.querySelector('i');
-    
-    if (theme === 'dark') {
-        icon.className = 'fas fa-sun';
-    } else {
-        icon.className = 'fas fa-moon';
+    if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+            currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', currentTheme);
+            localStorage.setItem('theme', currentTheme);
+            updateThemeIcon(currentTheme);
+        });
     }
 }
 
-// Navegación activa y scroll suave
+function updateThemeIcon(theme) {
+    const icon = document.querySelector('#theme-toggle i');
+    if (!icon) return;
+    icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+}
+
+// Language Switcher (ES / EN)
+function initializeLanguage() {
+    const langToggle = document.getElementById('lang-toggle');
+    applyLanguage(currentLang);
+
+    if (langToggle) {
+        langToggle.addEventListener('click', () => {
+            currentLang = currentLang === 'es' ? 'en' : 'es';
+            localStorage.setItem('portfolio-lang', currentLang);
+            applyLanguage(currentLang);
+        });
+    }
+}
+
+function applyLanguage(lang) {
+    document.documentElement.lang = lang;
+    document.title = t('meta.title');
+
+    const langLabel = document.getElementById('lang-label');
+    if (langLabel) {
+        langLabel.textContent = lang === 'es' ? 'EN' : 'ES';
+    }
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        const value = t(key);
+        if (key.startsWith('exp.pennaB')) {
+            el.innerHTML = value;
+        } else {
+            el.textContent = value;
+        }
+    });
+
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        el.setAttribute('placeholder', t(key));
+    });
+
+    const heroCvBtn = document.getElementById('hero-cv-btn');
+    const contactCvBtn = document.getElementById('contact-cv-btn');
+    if (heroCvBtn) heroCvBtn.href = `cv.html?lang=${lang}`;
+    if (contactCvBtn) contactCvBtn.href = `cv.html?lang=${lang}`;
+}
+
+// Navigation, Smooth Scroll & Mobile Drawer
 function initializeNavigation() {
     const navLinks = document.querySelectorAll('.nav-link');
     const sections = document.querySelectorAll('section[id]');
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const navLinksContainer = document.querySelector('.nav-links');
+    const navLinksContainer = document.getElementById('nav-links');
     const header = document.querySelector('.header');
-    
-    // Función para actualizar navegación activa
-    function updateActiveNavigation() {
-        let current = '';
+
+    function onScroll() {
         const scrollY = window.pageYOffset;
-        
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.clientHeight;
-            if (scrollY >= (sectionTop - 200)) {
+
+        if (header) {
+            header.classList.toggle('scrolled', scrollY > 60);
+        }
+
+        let current = '';
+        sections.forEach((section) => {
+            const top = section.offsetTop - 160;
+            if (scrollY >= top) {
                 current = section.getAttribute('id');
             }
         });
 
-        navLinks.forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href') === `#${current}`) {
-                link.classList.add('active');
-            }
+        navLinks.forEach((link) => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
         });
     }
-    
-    // Efecto de fondo del header al hacer scroll
-    function handleHeaderBackground() {
-        const scrollY = window.pageYOffset;
-        
-        if (scrollY > 100) {
-            header.classList.add('scrolled');
-        } else {
-            header.classList.remove('scrolled');
-        }
-    }
-    
-    // Event listener para scroll optimizado
+
     let ticking = false;
     window.addEventListener('scroll', () => {
         if (!ticking) {
             requestAnimationFrame(() => {
-                updateActiveNavigation();
-                handleHeaderBackground();
+                onScroll();
                 ticking = false;
             });
             ticking = true;
         }
     });
-    
-    // Menú móvil
-    mobileMenuBtn.addEventListener('click', function() {
-        navLinksContainer.classList.toggle('active');
-        this.classList.toggle('active');
-        
-        // Animar las líneas del botón hamburguesa
-        const spans = this.querySelectorAll('span');
-        if (this.classList.contains('active')) {
-            spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
-            spans[1].style.opacity = '0';
-            spans[2].style.transform = 'rotate(-45deg) translate(7px, -6px)';
-        } else {
-            spans.forEach(span => {
-                span.style.transform = '';
-                span.style.opacity = '';
-            });
-        }
-    });
-    
-    // Cerrar menú móvil al hacer click en un enlace
-    navLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            navLinksContainer.classList.remove('active');
-            mobileMenuBtn.classList.remove('active');
-            
-            // Restaurar botón hamburguesa
-            const spans = mobileMenuBtn.querySelectorAll('span');
-            spans.forEach(span => {
-                span.style.transform = '';
-                span.style.opacity = '';
-            });
-        });
-    });
-}
 
-// Scroll suave personalizado
-function initializeSmoothScrolling() {
-    const links = document.querySelectorAll('a[href^="#"]');
-    
-    links.forEach(link => {
-        link.addEventListener('click', function(e) {
+    if (mobileMenuBtn && navLinksContainer) {
+        mobileMenuBtn.addEventListener('click', () => {
+            const isActive = navLinksContainer.classList.toggle('active');
+            mobileMenuBtn.classList.toggle('active', isActive);
+            mobileMenuBtn.setAttribute('aria-expanded', String(isActive));
+        });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', (e) => {
+            const targetId = anchor.getAttribute('href');
+            if (!targetId || targetId === '#') return;
+            const target = document.querySelector(targetId);
+            if (!target) return;
+
             e.preventDefault();
-            
-            const targetId = this.getAttribute('href');
-            const targetSection = document.querySelector(targetId);
-            
-            if (targetSection) {
-                const headerHeight = document.querySelector('.header').offsetHeight;
-                const targetPosition = targetSection.offsetTop - headerHeight - 20;
-                
-                window.scrollTo({
-                    top: targetPosition,
-                    behavior: 'smooth'
-                });
-            }
-        });
-    });
-}
+            const headerHeight = header ? header.offsetHeight : 0;
+            window.scrollTo({
+                top: target.offsetTop - headerHeight - 16,
+                behavior: 'smooth'
+            });
 
-// Intersection Observer para animaciones
-function initializeIntersectionObserver() {
-    const observerOptions = {
-        threshold: 0.15,
-        rootMargin: '0px 0px -50px 0px'
-    };
-    
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('animate');
-                
-                // Trigger counters if it's a stat element
-                if (entry.target.classList.contains('stat-card')) {
-                    const counter = entry.target.querySelector('.stat-number');
-                    if (counter && !counter.classList.contains('animated')) {
-                        animateCounter(counter);
-                    }
+            if (navLinksContainer && navLinksContainer.classList.contains('active')) {
+                navLinksContainer.classList.remove('active');
+                if (mobileMenuBtn) {
+                    mobileMenuBtn.classList.remove('active');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
                 }
             }
         });
-    }, observerOptions);
-    
-    // Observar elementos que necesitan animación
-    const animatedElements = document.querySelectorAll(
-        '.about-text, .about-stats, .skill-category, .project-card, .contact-info, .contact-form, .certificates-grid, .stat-card'
-    );
-    
-    animatedElements.forEach(element => {
-        observer.observe(element);
     });
 }
 
-// Animaciones al hacer scroll
-function initializeAnimations() {
-    // Añadir clases de animación
-    const slideLeftElements = document.querySelectorAll('.about-text, .contact-info');
-    const slideRightElements = document.querySelectorAll('.about-stats, .contact-form');
-    const fadeUpElements = document.querySelectorAll('.skill-category, .project-card, .certificates-grid');
-    
-    slideLeftElements.forEach(element => {
-        element.classList.add('slide-in-left');
-    });
-    
-    slideRightElements.forEach(element => {
-        element.classList.add('slide-in-right');
-    });
-    
-    fadeUpElements.forEach(element => {
-        element.classList.add('fade-up');
-    });
-}
+// Project Category Filters
+function initializeProjectFilters() {
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
 
-// Animación de barras de habilidades
-function initializeSkillBars() {
-    const skillBars = document.querySelectorAll('.skill-progress');
-    
-    const skillObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const skillBar = entry.target;
-                const width = skillBar.getAttribute('data-width');
-                
-                setTimeout(() => {
-                    skillBar.style.width = width;
-                    skillBar.classList.add('animated');
-                }, 200);
-            }
-        });
-    }, { threshold: 0.5 });
-    
-    skillBars.forEach(bar => {
-        skillObserver.observe(bar);
-    });
-}
+    filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            filterButtons.forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
 
-// Contadores animados mejorados
-function initializeCounters() {
-    // Los contadores ahora se inicializan desde initializeIntersectionObserver
-}
-
-function animateCounter(counter) {
-    const target = parseInt(counter.getAttribute('data-count'));
-    const duration = 2500; // 2.5 segundos
-    const step = target / (duration / 16); // 60fps
-    
-    let current = 0;
-    counter.classList.add('animated');
-    
-    const timer = setInterval(() => {
-        current += step;
-        if (current >= target) {
-            current = target;
-            clearInterval(timer);
-        }
-        counter.textContent = Math.floor(current);
-    }, 16);
-}
-
-// Formulario de contacto mejorado con Formspree
-function initializeContactForm() {
-    const contactForm = document.getElementById('contact-form');
-    
-    contactForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        // Validar campos
-        if (!validateForm(this)) {
-            return;
-        }
-        
-        // Obtener el botón de envío
-        const submitBtn = this.querySelector('button[type="submit"]');
-        const originalText = submitBtn.innerHTML;
-        
-        // Cambiar estado del botón
-        submitBtn.innerHTML = '<span>Enviando...</span><i class="fas fa-spinner fa-spin"></i>';
-        submitBtn.disabled = true;
-        submitBtn.classList.add('loading');
-        
-        // Crear FormData para enviar a Formspree
-        const formData = new FormData(this);
-        
-        // Enviar a Formspree
-        fetch(this.action, {
-            method: 'POST',
-            body: formData,
-            headers: {
-                'Accept': 'application/json'
-            }
-        })
-        .then(response => {
-            if (response.ok) {
-                // Éxito
-                showNotification('¡Mensaje enviado correctamente! Me pondré en contacto contigo pronto.', 'success');
-                
-                // Resetear formulario
-                this.reset();
-                clearFormErrors(this);
-            } else {
-                // Error en la respuesta
-                return response.json().then(data => {
-                    if (data.errors) {
-                        showNotification('Hubo un error al enviar el mensaje. Por favor, intenta nuevamente.', 'error');
-                    } else {
-                        showNotification('Hubo un error al enviar el mensaje. Por favor, intenta nuevamente.', 'error');
-                    }
-                });
-            }
-        })
-        .catch(error => {
-            // Error de red
-            console.error('Error:', error);
-            showNotification('Hubo un error de conexión. Por favor, verifica tu internet e intenta nuevamente.', 'error');
-        })
-        .finally(() => {
-            // Restaurar botón
-            submitBtn.innerHTML = originalText;
-            submitBtn.disabled = false;
-            submitBtn.classList.remove('loading');
-        });
-    });
-    
-    // Validación en tiempo real
-    const inputs = contactForm.querySelectorAll('input, textarea');
-    inputs.forEach(input => {
-        input.addEventListener('blur', function() {
-            validateField(this);
-        });
-        
-        input.addEventListener('input', function() {
-            if (this.classList.contains('error')) {
-                validateField(this);
-            }
+            const filter = btn.getAttribute('data-filter');
+            projectCards.forEach((card) => {
+                const categories = (card.getAttribute('data-category') || '').split(' ');
+                const show = filter === 'all' || categories.includes(filter);
+                card.classList.toggle('hidden', !show);
+            });
         });
     });
 }
 
-// Validación de formulario
-function validateForm(form) {
-    const inputs = form.querySelectorAll('input, textarea');
-    let isValid = true;
-    
-    inputs.forEach(input => {
-        if (!validateField(input)) {
-            isValid = false;
-        }
-    });
-    
-    return isValid;
-}
+// Floating Tech Chips Animation
+function initializeFloatingChips() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-function validateField(field) {
-    const value = field.value.trim();
-    let isValid = true;
-    let errorMessage = '';
-    
-    if (field.hasAttribute('required') && value === '') {
-        isValid = false;
-        errorMessage = 'Este campo es obligatorio';
-    } else if (field.type === 'email' && value !== '') {
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(value)) {
-            isValid = false;
-            errorMessage = 'Por favor, ingresa un email válido';
-        }
-    } else if (field.name === 'name' && value.length > 0 && value.length < 2) {
-        isValid = false;
-        errorMessage = 'El nombre debe tener al menos 2 caracteres';
-    }
-    
-    // Actualizar estilos del campo
-    if (isValid) {
-        field.classList.remove('error');
-        removeErrorMessage(field);
-    } else {
-        field.classList.add('error');
-        showErrorMessage(field, errorMessage);
-    }
-    
-    return isValid;
-}
+    const chips = document.querySelectorAll('.floating-chip');
+    chips.forEach((chip, index) => {
+        const speed = parseFloat(chip.getAttribute('data-speed')) || 1.5;
+        let angle = (Math.PI * 2 * index) / Math.max(chips.length, 1);
 
-function showErrorMessage(field, message) {
-    removeErrorMessage(field);
-    
-    const errorDiv = document.createElement('div');
-    errorDiv.className = 'error-message';
-    errorDiv.textContent = message;
-    
-    field.parentNode.appendChild(errorDiv);
-}
-
-function removeErrorMessage(field) {
-    const existingError = field.parentNode.querySelector('.error-message');
-    if (existingError) {
-        existingError.remove();
-    }
-}
-
-function clearFormErrors(form) {
-    const errorMessages = form.querySelectorAll('.error-message');
-    const errorInputs = form.querySelectorAll('.error');
-    
-    errorMessages.forEach(error => error.remove());
-    errorInputs.forEach(input => input.classList.remove('error'));
-}
-
-// Sistema de notificaciones mejorado
-function showNotification(message, type = 'info') {
-    const notification = document.createElement('div');
-    notification.className = `notification notification-${type}`;
-    notification.innerHTML = `
-        <div class="notification-content">
-            <div class="notification-icon">
-                <i class="${getNotificationIcon(type)}"></i>
-            </div>
-            <span class="notification-text">${message}</span>
-            <button class="notification-close">&times;</button>
-        </div>
-    `;
-    
-    // Estilos de la notificación
-    Object.assign(notification.style, {
-        position: 'fixed',
-        top: '20px',
-        right: '20px',
-        background: getNotificationColor(type),
-        color: 'white',
-        padding: 'var(--space-4)',
-        borderRadius: 'var(--rounded-lg)',
-        boxShadow: 'var(--shadow-xl)',
-        zIndex: '10000',
-        transform: 'translateX(400px)',
-        transition: 'var(--transition)',
-        maxWidth: '400px',
-        minWidth: '300px'
-    });
-    
-    const content = notification.querySelector('.notification-content');
-    Object.assign(content.style, {
-        display: 'flex',
-        alignItems: 'center',
-        gap: 'var(--space-3)'
-    });
-    
-    const icon = notification.querySelector('.notification-icon');
-    Object.assign(icon.style, {
-        fontSize: '20px',
-        flexShrink: '0'
-    });
-    
-    const text = notification.querySelector('.notification-text');
-    Object.assign(text.style, {
-        flex: '1',
-        lineHeight: '1.4'
-    });
-    
-    const closeBtn = notification.querySelector('.notification-close');
-    Object.assign(closeBtn.style, {
-        background: 'none',
-        border: 'none',
-        color: 'white',
-        fontSize: '20px',
-        cursor: 'pointer',
-        padding: '0',
-        flexShrink: '0'
-    });
-    
-    document.body.appendChild(notification);
-    
-    // Animar entrada
-    setTimeout(() => {
-        notification.style.transform = 'translateX(0)';
-    }, 10);
-    
-    // Cerrar automáticamente
-    const autoClose = setTimeout(() => {
-        closeNotification(notification);
-    }, 6000);
-    
-    // Cerrar manualmente
-    closeBtn.addEventListener('click', () => {
-        clearTimeout(autoClose);
-        closeNotification(notification);
-    });
-}
-
-function getNotificationIcon(type) {
-    const icons = {
-        success: 'fas fa-check-circle',
-        error: 'fas fa-exclamation-circle',
-        warning: 'fas fa-exclamation-triangle',
-        info: 'fas fa-info-circle'
-    };
-    return icons[type] || icons.info;
-}
-
-function getNotificationColor(type) {
-    const colors = {
-        success: 'var(--success)',
-        error: 'var(--error)',
-        warning: 'var(--warning)',
-        info: 'var(--primary)'
-    };
-    return colors[type] || colors.info;
-}
-
-function closeNotification(notification) {
-    notification.style.transform = 'translateX(400px)';
-    setTimeout(() => {
-        if (notification.parentNode) {
-            notification.remove();
-        }
-    }, 300);
-}
-
-// Elementos flotantes animados
-function initializeFloatingElements() {
-    const floatingElements = document.querySelectorAll('.floating-element');
-    
-    floatingElements.forEach((element, index) => {
-        const speed = parseFloat(element.getAttribute('data-speed')) || 1;
-        let angle = (Math.PI * 2 * index) / floatingElements.length; // Distribuir uniformemente
-        
         function animate() {
-            angle += 0.005 * speed; // Movimiento más suave
-            const x = Math.cos(angle) * 15;
-            const y = Math.sin(angle * 1.5) * 10; // Movimiento en forma de 8
-            
-            element.style.transform = `translate(${x}px, ${y}px)`;
+            angle += 0.008 * speed;
+            const x = Math.cos(angle) * 8;
+            const y = Math.sin(angle * 1.4) * 7;
+            chip.style.transform = `translate(${x}px, ${y}px)`;
             requestAnimationFrame(animate);
         }
-        
-        // Comenzar la animación con delay escalonado
-        setTimeout(() => {
-            animate();
-        }, index * 200);
+
+        requestAnimationFrame(animate);
     });
 }
 
-// Efectos de paralaje suave para elementos de fondo
-function initializeParallax() {
-    const parallaxElements = document.querySelectorAll('.floating-elements');
-    
-    function updateParallax() {
-        const scrolled = window.pageYOffset;
-        
-        parallaxElements.forEach((element, index) => {
-            const speed = 0.3 + (index * 0.1); // Velocidades variables
-            const yPos = -(scrolled * speed);
-            element.style.transform = `translateY(${yPos}px)`;
-        });
+// Scroll Reveal Observer
+function initializeScrollReveal() {
+    const targets = document.querySelectorAll(
+        '.impact-card, .summary-card, .pillar-card, .timeline-item, .skill-bento-card, .edu-card, .lang-card, .certificate-card, .project-card, .contact-info, .contact-form'
+    );
+
+    targets.forEach((el) => el.classList.add('reveal'));
+
+    if (!('IntersectionObserver' in window)) {
+        targets.forEach((el) => el.classList.add('animate'));
+        return;
     }
-    
-    // Usar requestAnimationFrame para mejor rendimiento
-    let ticking = false;
-    window.addEventListener('scroll', () => {
-        if (!ticking) {
-            requestAnimationFrame(() => {
-                updateParallax();
-                ticking = false;
-            });
-            ticking = true;
-        }
-    });
-}
 
-// Inicializar paralaje
-document.addEventListener('DOMContentLoaded', function() {
-    initializeParallax();
-});
-
-// Manejo de rendimiento - lazy loading para imágenes
-function initializeLazyLoading() {
-    const images = document.querySelectorAll('img[data-src]');
-    
-    if ('IntersectionObserver' in window) {
-        const imageObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
                 if (entry.isIntersecting) {
-                    const img = entry.target;
-                    img.src = img.getAttribute('data-src');
-                    img.removeAttribute('data-src');
-                    img.classList.add('loaded');
-                    imageObserver.unobserve(img);
+                    entry.target.classList.add('animate');
+                    observer.unobserve(entry.target);
                 }
             });
-        });
-        
-        images.forEach(img => imageObserver.observe(img));
-    }
+        },
+        { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+    );
+
+    targets.forEach((el) => observer.observe(el));
 }
 
-// Optimización para dispositivos táctiles
-function initializeTouchOptimizations() {
-    if ('ontouchstart' in window) {
-        document.body.classList.add('touch-device');
-        
-        // Mejorar la experiencia táctil en botones
-        const touchElements = document.querySelectorAll('.btn, .social-link, .project-link, .nav-link, .tool-item');
-        touchElements.forEach(element => {
-            element.style.minHeight = '44px';
-            element.style.minWidth = '44px';
-        });
-    }
-}
-
-// Detección de preferencias de animación
-function respectMotionPreferences() {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    
-    if (prefersReducedMotion.matches) {
-        document.body.classList.add('reduce-motion');
-        
-        // Desactivar animaciones innecesarias
-        const style = document.createElement('style');
-        style.innerHTML = `
-            .reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
-        `;
-        document.head.appendChild(style);
-    }
-}
-
-// Inicializar todas las optimizaciones
-document.addEventListener('DOMContentLoaded', function() {
-    initializeTouchOptimizations();
-    initializeLazyLoading();
-    respectMotionPreferences();
-});
-
-// Manejo de errores global
-window.addEventListener('error', function(e) {
-    console.error('Error en la aplicación:', e.error);
-    showNotification('Oops, algo salió mal. Por favor, recarga la página.', 'error');
-});
-
-// Función de utilidad para debounce
-function debounce(func, wait) {
-    let timeout;
-    return function executedFunction(...args) {
-        const later = () => {
-            clearTimeout(timeout);
-            func(...args);
-        };
-        clearTimeout(timeout);
-        timeout = setTimeout(later, wait);
-    };
-}
-
-// Mejorar la accesibilidad con focus visible
-document.addEventListener('DOMContentLoaded', function() {
-    // Mejorar la navegación por teclado
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Tab') {
-            document.body.classList.add('keyboard-navigation');
-        }
-    });
-
-    document.addEventListener('click', function() {
-        document.body.classList.remove('keyboard-navigation');
-    });
-});
-
-// Modal de certificados
+// Certificate Lightbox Modal
 function initializeCertificateModal() {
     const modal = document.getElementById('certificate-modal');
     const modalImg = document.getElementById('modal-img');
     const modalClose = document.querySelector('.modal-close');
-    const certificateCards = document.querySelectorAll('.certificate-card');
+    const cards = document.querySelectorAll('.certificate-card');
 
-    // Agregar evento a cada tarjeta de certificado
-    certificateCards.forEach(card => {
-        card.addEventListener('click', function(e) {
-            // Prevenir que se abra si se hace click en un enlace
-            if (e.target.tagName === 'A') return;
-            
-            const img = this.querySelector('.certificate-image img');
-            if (img) {
-                modal.classList.add('active');
-                modalImg.src = img.src;
-                modalImg.alt = img.alt || 'Certificado';
-                document.body.style.overflow = 'hidden';
-                
-                // Agregar animación
-                modal.style.display = 'flex';
-                setTimeout(() => {
-                    modal.style.opacity = '1';
-                }, 10);
-            }
+    if (!modal || !modalImg) return;
+
+    function openModal(card) {
+        const img = card.querySelector('.certificate-image img');
+        if (!img) return;
+        modalImg.src = img.src;
+        modalImg.alt = img.alt || 'Certificate';
+        modal.classList.add('active');
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        requestAnimationFrame(() => {
+            modal.style.opacity = '1';
         });
-        
-        // Cambiar cursor para indicar que es clickeable
-        card.style.cursor = 'pointer';
-    });
+    }
 
     function closeModal() {
         modal.style.opacity = '0';
@@ -708,28 +523,188 @@ function initializeCertificateModal() {
             modal.classList.remove('active');
             modal.style.display = 'none';
             document.body.style.overflow = '';
-        }, 300);
+        }, 250);
     }
 
-    // Cerrar con el botón X
+    cards.forEach((card) => {
+        card.addEventListener('click', () => openModal(card));
+        card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openModal(card);
+            }
+        });
+    });
+
     if (modalClose) {
-        modalClose.addEventListener('click', function(e) {
+        modalClose.addEventListener('click', (e) => {
             e.stopPropagation();
             closeModal();
         });
     }
 
-    // Cerrar al hacer click en el fondo
-    modal.addEventListener('click', function(e) {
-        if (e.target === modal) {
-            closeModal();
-        }
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
     });
 
-    // Cerrar con la tecla Escape
-    document.addEventListener('keydown', function(e) {
+    document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && modal.classList.contains('active')) {
             closeModal();
         }
+    });
+}
+
+// Contact Form Validation & Formspree Submission
+function initializeContactForm() {
+    const form = document.getElementById('contact-form');
+    if (!form) return;
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!validateForm(form)) return;
+
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalHTML = submitBtn.innerHTML;
+        submitBtn.innerHTML = `<span>${t('form.sending')}</span><i class="fas fa-spinner fa-spin"></i>`;
+        submitBtn.disabled = true;
+        submitBtn.classList.add('loading');
+
+        fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { Accept: 'application/json' }
+        })
+            .then((res) => {
+                if (res.ok) {
+                    showNotification(t('form.success'), 'success');
+                    form.reset();
+                    clearFormErrors(form);
+                } else {
+                    showNotification(t('form.error'), 'error');
+                }
+            })
+            .catch(() => {
+                showNotification(t('form.networkError'), 'error');
+            })
+            .finally(() => {
+                submitBtn.innerHTML = originalHTML;
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('loading');
+            });
+    });
+
+    form.querySelectorAll('input, textarea').forEach((field) => {
+        field.addEventListener('blur', () => validateField(field));
+        field.addEventListener('input', () => {
+            if (field.classList.contains('error')) validateField(field);
+        });
+    });
+}
+
+function validateForm(form) {
+    let valid = true;
+    form.querySelectorAll('input, textarea').forEach((field) => {
+        if (!validateField(field)) valid = false;
+    });
+    return valid;
+}
+
+function validateField(field) {
+    const val = field.value.trim();
+    let valid = true;
+    let msg = '';
+
+    if (field.hasAttribute('required') && val === '') {
+        valid = false;
+        msg = t('form.req');
+    } else if (field.type === 'email' && val !== '' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+        valid = false;
+        msg = t('form.invalidEmail');
+    } else if (field.name === 'name' && val.length > 0 && val.length < 2) {
+        valid = false;
+        msg = t('form.shortName');
+    }
+
+    if (valid) {
+        field.classList.remove('error');
+        const old = field.parentNode.querySelector('.error-message');
+        if (old) old.remove();
+    } else {
+        field.classList.add('error');
+        let err = field.parentNode.querySelector('.error-message');
+        if (!err) {
+            err = document.createElement('div');
+            err.className = 'error-message';
+            field.parentNode.appendChild(err);
+        }
+        err.textContent = msg;
+    }
+
+    return valid;
+}
+
+function clearFormErrors(form) {
+    form.querySelectorAll('.error-message').forEach((el) => el.remove());
+    form.querySelectorAll('.error').forEach((el) => el.classList.remove('error'));
+}
+
+function showNotification(message, type = 'info') {
+    const note = document.createElement('div');
+    const bgMap = {
+        success: '#059669',
+        error: '#DC2626',
+        info: '#2563EB'
+    };
+
+    Object.assign(note.style, {
+        position: 'fixed',
+        top: '20px',
+        right: '20px',
+        zIndex: '10001',
+        background: bgMap[type] || bgMap.info,
+        color: '#FFFFFF',
+        padding: '1rem 1.25rem',
+        borderRadius: '0.75rem',
+        boxShadow: '0 12px 30px rgba(0,0,0,0.35)',
+        display: 'flex',
+        alignItems: 'center',
+        gap: '0.75rem',
+        maxWidth: '380px',
+        fontSize: '0.92rem',
+        fontWeight: '500'
+    });
+
+    const text = document.createElement('span');
+    text.textContent = message;
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.textContent = '×';
+    Object.assign(closeBtn.style, {
+        background: 'none',
+        border: 'none',
+        color: '#FFFFFF',
+        fontSize: '1.25rem',
+        cursor: 'pointer',
+        marginLeft: 'auto'
+    });
+    closeBtn.addEventListener('click', () => note.remove());
+
+    note.appendChild(text);
+    note.appendChild(closeBtn);
+    document.body.appendChild(note);
+
+    setTimeout(() => {
+        if (note.parentNode) note.remove();
+    }, 5500);
+}
+
+// Keyboard Focus Helper
+function initializeAccessibility() {
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Tab') document.body.classList.add('keyboard-navigation');
+    });
+    document.addEventListener('click', () => {
+        document.body.classList.remove('keyboard-navigation');
     });
 }

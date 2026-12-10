@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Nicole Viviant | Data Engineer &amp; Data Analyst</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: #0B1120;
+            color: #1E293B;
+            line-height: 1.5;
+            padding: 2rem 1rem 4rem;
+        }
+        .toolbar {
+            max-width: 860px;
+            margin: 0 auto 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        .toolbar-group {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+        .tool-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.6rem 1rem;
+            border-radius: 0.55rem;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            background: rgba(15, 23, 42, 0.85);
+            color: #F8FAFC;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .tool-btn:hover { border-color: #3B82F6; color: #93C5FD; }
+        .tool-btn.primary {
+            background: linear-gradient(135deg, #2563EB, #0891B2);
+            border-color: transparent;
+            color: #FFFFFF;
+        }
+        .tool-btn.primary:hover { opacity: 0.94; color: #FFFFFF; }
+
+        .cv-sheet {
+            max-width: 860px;
+            margin: 0 auto;
+            background: #FFFFFF;
+            padding: 2.5rem 2.75rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        }
+        .cv-header {
+            border-bottom: 2px solid #0F766E;
+            padding-bottom: 0.95rem;
+            margin-bottom: 1.25rem;
+        }
+        .cv-name {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.95rem;
+            font-weight: 800;
+            color: #0F172A;
+            letter-spacing: -0.02em;
+        }
+        .cv-headline {
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: #0F766E;
+            margin: 0.2rem 0 0.45rem;
+        }
+        .cv-contact {
+            font-size: 0.84rem;
+            color: #475569;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem 0.75rem;
+        }
+        .cv-contact a { color: #2563EB; text-decoration: none; }
+        .cv-contact a:hover { text-decoration: underline; }
+
+        .cv-section { margin-bottom: 1.2rem; }
+        .cv-section:last-child { margin-bottom: 0; }
+        .cv-section-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #0F172A;
+            border-bottom: 1px solid #CBD5E1;
+            padding-bottom: 0.25rem;
+            margin-bottom: 0.65rem;
+        }
+        .cv-summary { font-size: 0.89rem; color: #334155; }
+        .cv-skills-list, .cv-bullets, .cv-edu-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.38rem;
+            font-size: 0.87rem;
+            color: #334155;
+        }
+        .cv-bullets li, .cv-skills-list li, .cv-edu-list li {
+            position: relative;
+            padding-left: 0.95rem;
+        }
+        .cv-bullets li::before, .cv-skills-list li::before, .cv-edu-list li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #0F766E;
+            font-weight: 700;
+        }
+        .cv-job { margin-bottom: 0.9rem; }
+        .cv-job:last-child { margin-bottom: 0; }
+        .cv-job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.25rem;
+        }
+        .cv-job-title { font-weight: 700; font-size: 0.94rem; color: #0F172A; }
+        .cv-job-date { font-size: 0.83rem; font-style: italic; color: #475569; }
+        .cv-sub { font-size: 0.83rem; font-style: italic; color: #64748B; margin-bottom: 0.35rem; }
+
+        @media (max-width: 640px) {
+            .cv-sheet { padding: 1.5rem 1.25rem; }
+        }
+        @media print {
+            body { background: #FFFFFF; padding: 0; }
+            .toolbar { display: none !important; }
+            .cv-sheet {
+                max-width: 100%;
+                box-shadow: none;
+                border-radius: 0;
+                padding: 0.4in 0.5in;
+            }
+            a { color: #0F172A !important; text-decoration: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="toolbar">
+        <a href="index.html" id="cv-back-btn" class="tool-btn">
+            <i class="fas fa-arrow-left"></i>
+            <span data-i18n="tb.back">Volver al Portafolio</span>
+        </a>
+        <div class="toolbar-group">
+            <button type="button" id="cv-lang-btn" class="tool-btn">
+                <i class="fas fa-globe"></i>
+                <span id="cv-lang-label">English</span>
+            </button>
+            <button type="button" id="cv-print-btn" class="tool-btn primary">
+                <i class="fas fa-print"></i>
+                <span data-i18n="tb.print">Imprimir / Guardar PDF</span>
+            </button>
+        </div>
+    </div>
+
+    <main class="cv-sheet">
+        <header class="cv-header">
+            <h1 class="cv-name">NICOLE VIVIANT</h1>
+            <p class="cv-headline" data-i18n="cv.headline">Data Engineer &amp; Data Analyst | SQL Server (T-SQL) | Python | ETL &amp; Jobs | Looker Studio &amp; Power BI | Inglés C1</p>
+            <div class="cv-contact">
+                <span data-i18n="cv.location">Buenos Aires, Argentina (Remoto / Híbrido)</span>
+                <span>|</span>
+                <span>+54 9 3489-516579</span>
+                <span>|</span>
+                <a href="mailto:nicoleviviant@gmail.com">nicoleviviant@gmail.com</a>
+                <span>|</span>
+                <a href="https://www.linkedin.com/in/nicoleviviant/" target="_blank" rel="noopener noreferrer">linkedin.com/in/nicoleviviant</a>
+                <span>|</span>
+                <a href="https://github.com/nikuvi" target="_blank" rel="noopener noreferrer">github.com/nikuvi</a>
+                <span>|</span>
+                <a href="https://nikuvi.github.io/MiPortafolio" target="_blank" rel="noopener noreferrer">nikuvi.github.io/MiPortafolio</a>
+            </div>
+        </header>
+
+        <section class="cv-section">
+            <h2 class="cv-section-title" data-i18n="cv.profileTitle">Perfil Profesional</h2>
+            <p class="cv-summary" data-i18n="cv.profileBody">
+                Data Engineer &amp; Data Analyst con experiencia en diseño de arquitecturas de datos, optimización de rendimiento en SQL Server (T-SQL), automatización de procesos ETL/jobs y soluciones de Business Intelligence en entornos productivos. Trayectoria comprobada reduciendo tiempos de ejecución de procedimientos almacenados y jobs críticos entre un 45% y un 80% mediante refactorización set-based, indexación y control transaccional. Perfil analítico y colaborativo con +7 años de experiencia en trato con clientes y stakeholders, e Inglés C1 fluido.
+            </p>
+        </section>
+
+        <section class="cv-section">
+            <h2 class="cv-section-title" data-i18n="cv.skillsTitle">Habilidades Técnicas</h2>
+            <ul class="cv-skills-list">
+                <li data-i18n="cv.sk1"><strong>Bases de Datos &amp; Data Engineering:</strong> SQL Server (T-SQL, SSMS, Stored Procedures, Vistas, Indexación, MERGE, CROSS APPLY, CTEs, Window Functions, SQL Server Agent Jobs, sp_getapplock, Linked Servers), PostgreSQL, Modelado de Datos, Procesos ETL/ELT, Data Quality &amp; Testing (EXCEPT), Control Transaccional (TRY...CATCH, UPDLOCK, HOLDLOCK).</li>
+                <li data-i18n="cv.sk2"><strong>Lenguajes &amp; Librerías:</strong> Python (Pandas, NumPy, GeoPandas, Scikit-learn, Statsmodels, Matplotlib, Seaborn), SQL, Apps Script, HTML.</li>
+                <li data-i18n="cv.sk3"><strong>BI &amp; Visualización:</strong> Power BI (DAX, Power Query), Looker Studio, Tableau, Excel Avanzado, Google Sheets.</li>
+                <li data-i18n="cv.sk4"><strong>Herramientas &amp; Metodologías:</strong> Git / GitHub, Google Cloud Platform (GCP), Metodologías Ágiles (Scrum, Dailys), Relevamiento de Requerimientos, Notion.</li>
+            </ul>
+        </section>
+
+        <section class="cv-section">
+            <h2 class="cv-section-title" data-i18n="cv.expTitle">Experiencia Profesional</h2>
+            <div class="cv-job">
+                <div class="cv-job-header">
+                    <span class="cv-job-title">Data Engineer / Data Analyst | Grupo Penna</span>
+                    <span class="cv-job-date" data-i18n="cv.pennaDate">Sep 2025 – Dic 2026 (1 año y 4 meses)</span>
+                </div>
+                <ul class="cv-bullets">
+                    <li data-i18n="cv.p1"><strong>Optimización de Rendimiento SQL y Refactorización:</strong> Optimicé procedimientos almacenados críticos del módulo operativo de Eventos de Choferes, logrando una mejora promedio del 45,3% en tiempos de ejecución y del 52,0% en operaciones interactivas diarias (respuestas por debajo de 1 segundo, con reducciones de hasta 57,3%), mediante acotamiento incremental por rango y legajo, consolidación de actualizaciones y reducción de consultas remotas a Linked Server (de 3 a 1 lectura por ejecución).</li>
+                    <li data-i18n="cv.p2"><strong>Tuning de Jobs y Pipelines Nocturnos:</strong> Refactoricé un procedimiento almacenado crítico dentro de un job nocturno de sincronización de flota, alcanzando una reducción del 80,2% en tiempo de ejecución (de 153 s a 30 s en entorno de pruebas) y llevando el cuello de botella histórico de ~123 s a menos de 10 ms al reemplazar ROW_NUMBER() por CROSS APPLY con TOP (1) sobre índice clustered (Index Seek) y filtrado temprano con tablas temporales indexadas.</li>
+                    <li data-i18n="cv.p3"><strong>Automatización con SQL Server Agent Jobs y ETL:</strong> Diseñé, desarrollé y mantuve SQL Server Agent Jobs, stored procedures y estructuras de tablas indexadas para mantener actualizadas diariamente las tablas consumidas por proyectos y tableros de RRHH y Logística (gestión de choferes, unidades, talleres y proveedores), asegurando calidad del dato y detección temprana de anomalías de costos.</li>
+                    <li data-i18n="cv.p4"><strong>Arquitectura de Datos para BI y Aplicaciones Internas:</strong> Modelé y persistí vistas y estructuras analíticas en SQL Server que alimentan tableros en Looker Studio y vistas operativas de la aplicación web interna (foco 100% en capa de datos, estructuras, SPs y jobs), proveyendo métricas diarias clave de flota y desempeño.</li>
+                    <li data-i18n="cv.p5"><strong>Seguridad Transaccional, Concurrencia y QA:</strong> Estandaricé transacciones cortas (BEGIN TRY ... BEGIN CATCH, BEGIN TRAN / COMMIT / ROLLBACK), control de concurrencia con sp_getapplock, portabilidad multi-ambiente (COLLATE DATABASE_DEFAULT), ajustes de zona horaria (UTC a UTC-3 sin alterar histórico) y validación funcional en entorno de pruebas (testing) mediante comparaciones bidireccionales con EXCEPT (0 diferencias) y scripts de rollback previos al pase a producción.</li>
+                    <li data-i18n="cv.p6"><strong>Relevamiento y Metodología Ágil:</strong> Relevé requerimientos junto a referentes de Logística y RRHH en reuniones por Google Meet, formalicé definiciones por email, estimé horas y plazos junto al liderazgo técnico y realicé seguimiento diario en dailys.</li>
+                </ul>
+            </div>
+
+            <div class="cv-job">
+                <div class="cv-job-header">
+                    <span class="cv-job-title" data-i18n="cv.opsTitle">Operaciones y Atención al Cliente | Comercios Gastronómicos y Recreativos</span>
+                    <span class="cv-job-date" data-i18n="cv.opsDate">Dic 2016 – May 2024 (+7 años)</span>
+                </div>
+                <p class="cv-sub">Almacén Yoike | Día Sano | Off Road Park | Restaurante Baquet | Cervecería Ants Beer | Food Truck</p>
+                <ul class="cv-bullets">
+                    <li data-i18n="cv.opsB1">Gestión operativa integral en entornos de alta demanda: atención al público, manejo de caja, control de stock y caducidad, coordinación con proveedores y operación diaria de sistemas comerciales y bases de datos.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="cv-section">
+            <h2 class="cv-section-title" data-i18n="cv.projTitle">Proyectos Destacados</h2>
+            <div class="cv-job">
+                <div class="cv-job-header">
+                    <span class="cv-job-title" data-i18n="cv.pr1Title">DataWise Consulting – Business Intelligence E-Commerce | Looker Studio, Google Sheets, Apps Script</span>
+                    <span class="cv-job-date">May 2025 – Jul 2025</span>
+                </div>
+                <ul class="cv-bullets">
+                    <li data-i18n="cv.pr1Desc">Proyecto final en Talento Tech: flujo automatizado de recolección y limpieza de datos desde Google Sheets con Apps Script, análisis exploratorio y dashboard interactivo en Looker Studio sobre ventas, productos destacados y comportamiento de compra.</li>
+                </ul>
+            </div>
+            <div class="cv-job">
+                <div class="cv-job-header">
+                    <span class="cv-job-title" data-i18n="cv.pr2Title">Gametime Stats – Consultoría Analítica NBA | Python, SQL Server, GCP, Power BI</span>
+                    <span class="cv-job-date">Feb 2025 – Abr 2025</span>
+                </div>
+                <ul class="cv-bullets">
+                    <li data-i18n="cv.pr2Desc">Experiencia aplicada en Henry Bootcamp: ingeniería de datos, data warehouse en SQL Server / GCP y modelos analíticos en Python para predecir métricas clave y optimizar el rendimiento táctico de Los Angeles Lakers mediante reportes en Power BI.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="cv-section">
+            <h2 class="cv-section-title" data-i18n="cv.eduTitle">Educación y Certificaciones</h2>
+            <ul class="cv-edu-list">
+                <li><strong>Machine Learning</strong> — Talento Tech (Mar 2026 – Jul 2026)</li>
+                <li><strong>Business Intelligence / BI Analyst</strong> — Talento Tech (Mar 2025 – Jul 2025)</li>
+                <li><strong>Data Analytics Bootcamp</strong> — Henry (Sep 2024 – Abr 2025)</li>
+                <li data-i18n="cv.edu4"><strong>Programación en Python</strong> — Codo a Codo (Feb 2024 – Jun 2024)</li>
+                <li data-i18n="cv.edu5"><strong>Bachiller en Economía y Administración de Empresas</strong> — Colegio Siglo XXI (Mar 2010 – Nov 2016)</li>
+            </ul>
+        </section>
+
+        <section class="cv-section">
+            <h2 class="cv-section-title" data-i18n="cv.langTitle">Idiomas</h2>
+            <ul class="cv-edu-list">
+                <li data-i18n="cv.l1"><strong>Inglés:</strong> C1 Avanzado (Fluido)</li>
+                <li data-i18n="cv.l2"><strong>Español:</strong> Nativo</li>
+                <li data-i18n="cv.l3"><strong>Portugués:</strong> Básico</li>
+            </ul>
+        </section>
+    </main>
+
+    <script>
+        const cvI18n = {
+            es: {
+                'tb.back': 'Volver al Portafolio',
+                'tb.print': 'Imprimir / Guardar PDF',
+                'cv.headline': 'Data Engineer & Data Analyst | SQL Server (T-SQL) | Python | ETL & Jobs | Looker Studio & Power BI | Inglés C1',
+                'cv.location': 'Buenos Aires, Argentina (Remoto / Híbrido)',
+                'cv.profileTitle': 'Perfil Profesional',
+                'cv.profileBody': 'Data Engineer & Data Analyst con experiencia en diseño de arquitecturas de datos, optimización de rendimiento en SQL Server (T-SQL), automatización de procesos ETL/jobs y soluciones de Business Intelligence en entornos productivos. Trayectoria comprobada reduciendo tiempos de ejecución de procedimientos almacenados y jobs críticos entre un 45% y un 80% mediante refactorización set-based, indexación y control transaccional. Perfil analítico y colaborativo con +7 años de experiencia en trato con clientes y stakeholders, e Inglés C1 fluido.',
+                'cv.skillsTitle': 'Habilidades Técnicas',
+                'cv.sk1': '<strong>Bases de Datos &amp; Data Engineering:</strong> SQL Server (T-SQL, SSMS, Stored Procedures, Vistas, Indexación, MERGE, CROSS APPLY, CTEs, Window Functions, SQL Server Agent Jobs, sp_getapplock, Linked Servers), PostgreSQL, Modelado de Datos, Procesos ETL/ELT, Data Quality &amp; Testing (EXCEPT), Control Transaccional (TRY...CATCH, UPDLOCK, HOLDLOCK).',
+                'cv.sk2': '<strong>Lenguajes &amp; Librerías:</strong> Python (Pandas, NumPy, GeoPandas, Scikit-learn, Statsmodels, Matplotlib, Seaborn), SQL, Apps Script, HTML.',
+                'cv.sk3': '<strong>BI &amp; Visualización:</strong> Power BI (DAX, Power Query), Looker Studio, Tableau, Excel Avanzado, Google Sheets.',
+                'cv.sk4': '<strong>Herramientas &amp; Metodologías:</strong> Git / GitHub, Google Cloud Platform (GCP), Metodologías Ágiles (Scrum, Dailys), Relevamiento de Requerimientos, Notion.',
+                'cv.expTitle': 'Experiencia Profesional',
+                'cv.pennaDate': 'Sep 2025 – Dic 2026 (1 año y 4 meses)',
+                'cv.p1': '<strong>Optimización de Rendimiento SQL y Refactorización:</strong> Optimicé procedimientos almacenados críticos del módulo operativo de Eventos de Choferes, logrando una mejora promedio del 45,3% en tiempos de ejecución y del 52,0% en operaciones interactivas diarias (respuestas por debajo de 1 segundo, con reducciones de hasta 57,3%), mediante acotamiento incremental por rango y legajo, consolidación de actualizaciones y reducción de consultas remotas a Linked Server (de 3 a 1 lectura por ejecución).',
+                'cv.p2': '<strong>Tuning de Jobs y Pipelines Nocturnos:</strong> Refactoricé un procedimiento almacenado crítico dentro de un job nocturno de sincronización de flota, alcanzando una reducción del 80,2% en tiempo de ejecución (de 153 s a 30 s en entorno de pruebas) y llevando el cuello de botella histórico de ~123 s a menos de 10 ms al reemplazar ROW_NUMBER() por CROSS APPLY con TOP (1) sobre índice clustered (Index Seek) y filtrado temprano con tablas temporales indexadas.',
+                'cv.p3': '<strong>Automatización con SQL Server Agent Jobs y ETL:</strong> Diseñé, desarrollé y mantuve SQL Server Agent Jobs, stored procedures y estructuras de tablas indexadas para mantener actualizadas diariamente las tablas consumidas por proyectos y tableros de RRHH y Logística (gestión de choferes, unidades, talleres y proveedores), asegurando calidad del dato y detección temprana de anomalías de costos.',
+                'cv.p4': '<strong>Arquitectura de Datos para BI y Aplicaciones Internas:</strong> Modelé y persistí vistas y estructuras analíticas en SQL Server que alimentan tableros en Looker Studio y vistas operativas de la aplicación web interna (foco 100% en capa de datos, estructuras, SPs y jobs), proveyendo métricas diarias clave de flota y desempeño.',
+                'cv.p5': '<strong>Seguridad Transaccional, Concurrencia y QA:</strong> Estandaricé transacciones cortas (BEGIN TRY ... BEGIN CATCH, BEGIN TRAN / COMMIT / ROLLBACK), control de concurrencia con sp_getapplock, portabilidad multi-ambiente (COLLATE DATABASE_DEFAULT), ajustes de zona horaria (UTC a UTC-3 sin alterar histórico) y validación funcional en entorno de pruebas (testing) mediante comparaciones bidireccionales con EXCEPT (0 diferencias) y scripts de rollback previos al pase a producción.',
+                'cv.p6': '<strong>Relevamiento y Metodología Ágil:</strong> Relevé requerimientos junto a referentes de Logística y RRHH en reuniones por Google Meet, formalicé definiciones por email, estimé horas y plazos junto al liderazgo técnico y realicé seguimiento diario en dailys.',
+                'cv.opsTitle': 'Operaciones y Atención al Cliente | Comercios Gastronómicos y Recreativos',
+                'cv.opsDate': 'Dic 2016 – May 2024 (+7 años)',
+                'cv.opsB1': 'Gestión operativa integral en entornos de alta demanda: atención al público, manejo de caja, control de stock y caducidad, coordinación con proveedores y operación diaria de sistemas comerciales y bases de datos.',
+                'cv.projTitle': 'Proyectos Destacados',
+                'cv.pr1Title': 'DataWise Consulting – Business Intelligence E-Commerce | Looker Studio, Google Sheets, Apps Script',
+                'cv.pr1Desc': 'Proyecto final en Talento Tech: flujo automatizado de recolección y limpieza de datos desde Google Sheets con Apps Script, análisis exploratorio y dashboard interactivo en Looker Studio sobre ventas, productos destacados y comportamiento de compra.',
+                'cv.pr2Title': 'Gametime Stats – Consultoría Analítica NBA | Python, SQL Server, GCP, Power BI',
+                'cv.pr2Desc': 'Experiencia aplicada en Henry Bootcamp: ingeniería de datos, data warehouse en SQL Server / GCP y modelos analíticos en Python para predecir métricas clave y optimizar el rendimiento táctico de Los Angeles Lakers mediante reportes en Power BI.',
+                'cv.eduTitle': 'Educación y Certificaciones',
+                'cv.edu4': '<strong>Programación en Python</strong> — Codo a Codo (Feb 2024 – Jun 2024)',
+                'cv.edu5': '<strong>Bachiller en Economía y Administración de Empresas</strong> — Colegio Siglo XXI (Mar 2010 – Nov 2016)',
+                'cv.langTitle': 'Idiomas',
+                'cv.l1': '<strong>Inglés:</strong> C1 Avanzado (Fluido)',
+                'cv.l2': '<strong>Español:</strong> Nativo',
+                'cv.l3': '<strong>Portugués:</strong> Básico'
+            },
+            en: {
+                'tb.back': 'Back to Portfolio',
+                'tb.print': 'Print / Save as PDF',
+                'cv.headline': 'Data Engineer & Data Analyst | SQL Server (T-SQL) | Python | ETL & Jobs | Looker Studio & Power BI | C1 English',
+                'cv.location': 'Buenos Aires, Argentina (Remote / Hybrid)',
+                'cv.profileTitle': 'Professional Summary',
+                'cv.profileBody': 'Data Engineer & Data Analyst experienced in data architecture design, SQL Server (T-SQL) performance optimization, ETL/job automation, and production Business Intelligence solutions. Proven track record reducing execution times of critical stored procedures and batch jobs by 45% to 80% through set-based refactoring, indexing, and transactional safety. Analytical and collaborative professional with 7+ years of client-facing and stakeholder experience, fluent in C1 English.',
+                'cv.skillsTitle': 'Technical Skills',
+                'cv.sk1': '<strong>Databases &amp; Data Engineering:</strong> SQL Server (T-SQL, SSMS, Stored Procedures, Views, Indexing, MERGE, CROSS APPLY, CTEs, Window Functions, SQL Server Agent Jobs, sp_getapplock, Linked Servers), PostgreSQL, Data Modeling, ETL/ELT Pipelines, Data Quality &amp; Testing (EXCEPT), Transaction Control (TRY...CATCH, UPDLOCK, HOLDLOCK).',
+                'cv.sk2': '<strong>Languages &amp; Libraries:</strong> Python (Pandas, NumPy, GeoPandas, Scikit-learn, Statsmodels, Matplotlib, Seaborn), SQL, Apps Script, HTML.',
+                'cv.sk3': '<strong>BI &amp; Visualization:</strong> Power BI (DAX, Power Query), Looker Studio, Tableau, Advanced Excel, Google Sheets.',
+                'cv.sk4': '<strong>Tools &amp; Methodologies:</strong> Git / GitHub, Google Cloud Platform (GCP), Agile (Scrum, Daily Stand-ups), Requirements Gathering, Notion.',
+                'cv.expTitle': 'Professional Experience',
+                'cv.pennaDate': 'Sep 2025 – Dec 2026 (1 yr 4 mos)',
+                'cv.p1': '<strong>SQL Performance Optimization &amp; Refactoring:</strong> Optimized critical stored procedures in the Driver Events operational module, achieving a 45.3% average speedup and 52.0% on daily interactive operations (sub-second responses, up to 57.3% reduction) via incremental range/employee scoping, update consolidation, and reducing Linked Server reads from 3 to 1 per run.',
+                'cv.p2': '<strong>Nightly Jobs &amp; Pipeline Tuning:</strong> Refactored a critical stored procedure in a nightly fleet-sync job, achieving an 80.2% runtime reduction (153s to 30s in test environment) and cutting the historical ~123s bottleneck to under 10ms by replacing ROW_NUMBER() with CROSS APPLY TOP (1) over a clustered index (Index Seek) and indexed temp tables.',
+                'cv.p3': '<strong>SQL Server Agent Jobs &amp; ETL Automation:</strong> Designed, developed, and maintained SQL Server Agent Jobs, stored procedures, and indexed tables keeping daily HR and Logistics reporting tables up to date (drivers, vehicles, workshops, and vendors), ensuring data quality and early cost-anomaly detection.',
+                'cv.p4': '<strong>Data Architecture for BI &amp; Internal Apps:</strong> Modeled and persisted SQL Server views and analytical structures powering Looker Studio dashboards and internal web app views (100% focus on data layer, schemas, SPs, and jobs).',
+                'cv.p5': '<strong>Transactional Safety, Concurrency &amp; QA:</strong> Standardized short transactions (BEGIN TRY ... BEGIN CATCH, BEGIN TRAN / COMMIT / ROLLBACK), concurrency locking with sp_getapplock, multi-environment collation portability (COLLATE DATABASE_DEFAULT), UTC to UTC-3 timezone adjustments without altering historical data, bidirectional EXCEPT QA validation (0 diffs), and pre-release rollback scripts.',
+                'cv.p6': '<strong>Requirements Gathering &amp; Agile Delivery:</strong> Gathered requirements with Logistics and HR stakeholders via Google Meet, formalized specs via email, estimated effort with technical leadership, and tracked progress in daily stand-ups.',
+                'cv.opsTitle': 'Operations & Customer Service | Retail, Hospitality & Recreation Venues',
+                'cv.opsDate': 'Dec 2016 – May 2024 (7+ yrs)',
+                'cv.opsB1': 'End-to-end daily operations in high-demand environments: direct customer assistance, cash register management, inventory and expiration control, supplier coordination, and daily POS/database operation.',
+                'cv.projTitle': 'Featured Projects',
+                'cv.pr1Title': 'DataWise Consulting – E-Commerce Business Intelligence | Looker Studio, Google Sheets, Apps Script',
+                'cv.pr1Desc': 'Talento Tech capstone project: automated data collection and cleaning pipeline from Google Sheets via Apps Script, exploratory analysis, and an interactive Looker Studio dashboard tracking sales, top products, and purchasing behavior.',
+                'cv.pr2Title': 'Gametime Stats – NBA Analytics Consultancy | Python, SQL Server, GCP, Power BI',
+                'cv.pr2Desc': 'Applied project at Henry Bootcamp: data engineering, SQL Server / GCP data warehouse, and Python analytical models to forecast key metrics and optimize tactical performance for the Los Angeles Lakers through Power BI reporting.',
+                'cv.eduTitle': 'Education & Certifications',
+                'cv.edu4': '<strong>Python Programming</strong> — Codo a Codo (Feb 2024 – Jun 2024)',
+                'cv.edu5': '<strong>High School Diploma in Economics &amp; Business Administration</strong> — Colegio Siglo XXI (Mar 2010 – Nov 2016)',
+                'cv.langTitle': 'Languages',
+                'cv.l1': '<strong>English:</strong> C1 Advanced (Fluent)',
+                'cv.l2': '<strong>Spanish:</strong> Native',
+                'cv.l3': '<strong>Portuguese:</strong> Basic'
+            }
+        };
+
+        let lang = new URLSearchParams(window.location.search).get('lang') || localStorage.getItem('portfolio-lang') || 'es';
+        if (lang !== 'es' && lang !== 'en') lang = 'es';
+
+        function applyCvLang(l) {
+            document.documentElement.lang = l;
+            document.getElementById('cv-lang-label').textContent = l === 'es' ? 'English' : 'Español';
+            const backBtn = document.getElementById('cv-back-btn');
+            if (backBtn) backBtn.href = `index.html?lang=${l}`;
+            document.querySelectorAll('[data-i18n]').forEach((el) => {
+                const key = el.getAttribute('data-i18n');
+                if (cvI18n[l] && cvI18n[l][key]) {
+                    el.innerHTML = cvI18n[l][key];
+                }
+            });
+        }
+
+        document.getElementById('cv-lang-btn').addEventListener('click', () => {
+            lang = lang === 'es' ? 'en' : 'es';
+            localStorage.setItem('portfolio-lang', lang);
+            applyCvLang(lang);
+        });
+
+        document.getElementById('cv-print-btn').addEventListener('click', () => window.print());
+        applyCvLang(lang);
+    </script>
+</body>
+</html>
+
