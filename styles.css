@@ -454,8 +454,8 @@ section {
 
 /* Hero Section */
 .hero {
-    padding-top: 7.5rem;
-    padding-bottom: 4.5rem;
+    padding-top: 8.25rem;
+    padding-bottom: 5rem;
 }
 
 .hero-content {
@@ -463,7 +463,7 @@ section {
     grid-template-columns: 1.25fr 0.9fr;
     gap: 3.5rem;
     align-items: center;
-    margin-bottom: 3.5rem;
+    margin-bottom: 3rem;
 }
 
 .hero-badge {
@@ -629,57 +629,107 @@ section {
 .chip-3 { bottom: 20%; left: -12%; }
 .chip-4 { bottom: 6%; right: -8%; }
 
-/* Bento Impact Metrics Bar */
-.impact-bento {
+/* Hero Core Pillars */
+.hero-pillars {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 1.25rem;
+    gap: 1.15rem;
 }
 
-.impact-card {
-    padding: 1.35rem;
+.hero-pillar-card {
+    padding: 1.25rem;
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
 }
 
-.impact-icon {
+.hero-pillar-icon {
     width: 40px;
     height: 40px;
     border-radius: var(--radius-md);
     background: var(--primary-soft);
-    color: var(--primary);
+    color: var(--cyan);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     font-size: 1.05rem;
 }
 
-.impact-value {
+.hero-pillar-title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.3rem;
+}
+
+.hero-pillar-desc {
+    font-size: 0.84rem;
+    color: var(--text-tertiary);
+    line-height: 1.5;
+}
+
+/* Experience Inline Metric Cards */
+.exp-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem;
+    margin: 0.9rem 0 1.1rem;
+}
+
+.exp-metric-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.85rem 0.95rem;
+    border-radius: var(--radius-md);
+    background: rgba(148, 163, 184, 0.06);
+    border: 1px solid var(--glass-border);
+    transition: var(--transition);
+}
+
+.exp-metric-card:hover {
+    border-color: var(--glass-border-hover);
+}
+
+.exp-metric-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-soft);
+    color: var(--cyan);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+}
+
+.exp-metric-value {
     display: block;
     font-family: var(--font-mono);
-    font-size: 1.75rem;
+    font-size: 1.05rem;
     font-weight: 700;
-    line-height: 1.15;
+    line-height: 1.2;
     background: var(--gradient-text);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    margin-bottom: 0.25rem;
 }
 
-.impact-label {
+.exp-metric-label {
     display: block;
+    font-size: 0.84rem;
     font-weight: 700;
-    font-size: 0.96rem;
     color: var(--text-primary);
-    margin-bottom: 0.35rem;
+    margin: 0.12rem 0 0.15rem;
 }
 
-.impact-desc {
-    font-size: 0.84rem;
+.exp-metric-desc {
+    font-size: 0.78rem;
     color: var(--text-tertiary);
-    line-height: 1.5;
+    line-height: 1.4;
 }
 
 /* About & Experience Bento */
@@ -1540,7 +1590,7 @@ section {
         margin-right: auto;
     }
 
-    .impact-bento {
+    .hero-pillars {
         grid-template-columns: repeat(2, 1fr);
     }
 
@@ -1584,7 +1634,8 @@ section {
 
     .skills-bento,
     .pillars-grid,
-    .impact-bento {
+    .exp-metrics-grid,
+    .hero-pillars {
         grid-template-columns: 1fr;
     }
 
